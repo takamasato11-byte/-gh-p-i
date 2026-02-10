@@ -1,0 +1,91 @@
+
+<link rel=stylesheet href=css/style.css>
+<style>
+/* Improved input and label visibility */
+input, select, textarea {
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+  text-shadow: none;
+}
+
+select {
+  color: #fff !important;
+}
+
+select option {
+  background: #333;
+  color: #fff;
+}
+
+label {
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+p {
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.upload-avatar-btn {
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+</style>
+<div class=container><div class=card>
+<h2 style="color:#fff !important;text-shadow:2px 2px 4px rgba(0,0,0,0.3);">✨ Tham Gia! ✨</h2>
+<input id=user placeholder="👤 Chọn tên đăng nhập" style="color:#fff !important;">
+<input id=email placeholder="📧 Nhập email của bạn" type=email style="color:#fff !important;">
+<input id=pass placeholder="🔐 Tạo mật khẩu" type=password style="color:#fff !important;">
+<input id=avatar placeholder="🖼️ Dán URL hình đại diện anime" style="color:#fff !important;">
+<input type=hidden id=avatarDataUrl>
+<p style="font-size:12px;opacity:0.8;margin:4px 0;">— hoặc —</p>
+<label class="upload-avatar-btn" style="display:inline-block;background:linear-gradient(135deg,rgba(255,182,193,0.4),rgba(255,105,180,0.4));padding:10px 20px;border-radius:20px;cursor:pointer;">📤 Chọn ảnh từ máy
+  <input type=file id=avatarFile accept="image/*" style="display:none;">
+</label>
+<div id=avatarPreview style="margin:10px 0;"></div>
+<select id=interests style="margin:10px;color:#fff !important;">
+<option value="" style="color:#888;">🎯 Chọn sở thích</option>
+<option style="color:#fff;">🎌 Anime</option><option style="color:#fff;">🎮 Game</option><option style="color:#fff;">🎵 Nhạc</option>
+</select>
+
+<!-- Height Field -->
+<div style="margin:10px 0;">
+<label style="display:block;margin-bottom:8px;font-size:14px;">📏 Chiều Cao (cm):</label>
+<input type="number" id="height" placeholder="VD: 165" min="100" max="250" style="width:calc(100%-16px);padding:10px;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:white;">
+</div>
+
+<button onclick=register()>🎉 Tạo Tài Khoản</button>
+<hr style="border:none;border-top:1px solid rgba(255,255,255,0.3);margin:15px 0">
+<p style="margin:10px 0;font-size:14px">Đã có tài khoản?</p>
+<a href=index.html style="background:rgba(100,200,255,0.3);">🔑 Đăng Nhập</a>
+</div></div>
+<script src=js/core.js></script><script src=js/auth.js></script>
+<script>
+(function(){
+  var fileInput = document.getElementById('avatarFile');
+  var dataUrlInput = document.getElementById('avatarDataUrl');
+  var preview = document.getElementById('avatarPreview');
+  var urlInput = document.getElementById('avatar');
+  if (fileInput && dataUrlInput) {
+    fileInput.addEventListener('change', function(){
+      var f = fileInput.files[0];
+      if (!f || !f.type.match(/^image\//)) {
+        alert('Vui lòng chọn file ảnh (JPG, PNG, GIF...).');
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        dataUrlInput.value = e.target.result;
+        urlInput.value = '';
+        preview.innerHTML = '<img src="' + e.target.result + '" alt="Preview" style="max-width:80px;max-height:80px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.5);">';
+      };
+      reader.readAsDataURL(f);
+    });
+  }
+})();
+</script>

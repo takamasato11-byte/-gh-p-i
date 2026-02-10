@@ -1,0 +1,378 @@
+<link rel=stylesheet href=css/style.css>
+<style>
+/* Improved input and label visibility for dark backgrounds */
+.findpartner-form input, .findpartner-form select, .findpartner-form textarea {
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.findpartner-form input::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+  text-shadow: none;
+}
+
+.findpartner-form select {
+  color: #fff !important;
+}
+
+.findpartner-form select option {
+  background: #333;
+  color: #fff;
+}
+
+.findpartner-form label {
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  font-weight: 500;
+}
+
+.findpartner-form h2 {
+  color: #fff !important;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+</style>
+
+<!-- Header -->
+<div class=header>💕 Tạo/Sửa Hồ Sơ Tìm Kiếm Bạn Đời 💕</div>
+
+<!-- User Info -->
+<div id="userInfo" style="text-align:center;padding:10px 20px;">
+  <span id="userDisplay" style="font-size:14px;opacity:0.8;"></span>
+</div>
+
+<!-- Form Container -->
+<div class=container style="padding:20px;flex-direction:column;max-width:700px;">
+  <div class="card findpartner-form" style="width:100%;padding:25px;">
+    <h2>💕 Hồ Sơ Của Bạn</h2>
+    
+    <!-- Full Name -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">👤 Tên Đầy Đủ:</label>
+      <input type="text" id="fullName" placeholder="Nhập tên đầy đủ của bạn" style="width:calc(100%-16px);padding:12px;">
+    </div>
+
+    <!-- Date of Birth -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">🎂 Ngày Sinh:</label>
+      <input type="date" id="dateOfBirth" style="width:calc(100%-16px);padding:12px;">
+    </div>
+
+    <!-- Face Photo -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">📸 Ảnh Mặt:</label>
+      <input type="text" id="facePhoto" placeholder="https://example.com/face.jpg" style="width:calc(100%-16px);padding:12px;">
+      <input type="file" id="facePhotoFile" accept="image/*" style="display:none;" onchange="handlePhotoUpload(this, 'face')">
+      <button type="button" onclick="document.getElementById('facePhotoFile').click()" style="margin-top:8px;padding:8px 12px;">📤 Tải ảnh</button>
+      <div id="facePreview" style="width:150px;height:150px;margin-top:10px;border-radius:10px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <span style="opacity:0.5;">Preview</span>
+      </div>
+    </div>
+
+    <!-- Personal Photo -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">📷 Ảnh Cá Nhân:</label>
+      <input type="text" id="personalPhoto" placeholder="https://example.com/photo.jpg" style="width:calc(100%-16px);padding:12px;">
+      <input type="file" id="personalPhotoFile" accept="image/*" style="display:none;" onchange="handlePhotoUpload(this, 'personal')">
+      <button type="button" onclick="document.getElementById('personalPhotoFile').click()" style="margin-top:8px;padding:8px 12px;">📤 Tải ảnh</button>
+      <div id="personalPreview" style="width:150px;height:150px;margin-top:10px;border-radius:10px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <span style="opacity:0.5;">Preview</span>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">📍 Tỉnh/Thành Phố:</label>
+      <select id="location" style="width:calc(100%-16px);padding:12px;background:linear-gradient(135deg,rgba(218,112,214,0.3),rgba(186,85,211,0.3));border:2px solid rgba(218,112,214,0.6);color:white;border-radius:10px;font-size:14px;">
+        <option value="">-- Chọn Tỉnh/Thành Phố --</option>
+        <optgroup label="Thành Phố Trực Thuộc Trung Ương" style="background:rgba(218,112,214,0.2);">
+          <option value="Hà Nội">🏛️ Hà Nội</option>
+          <option value="TP. Hồ Chí Minh">🏙️ TP. Hồ Chí Minh</option>
+          <option value="Hải Phòng">⛴️ Hải Phòng</option>
+          <option value="Đà Nẵng">🏖️ Đà Nẵng</option>
+          <option value="Cần Thơ">🚤 Cần Thơ</option>
+        </optgroup>
+        <optgroup label="Miền Bắc">
+          <option value="An Giang">An Giang</option>
+          <option value="Bắc Giang">Bắc Giang</option>
+          <option value="Bắc Kạn">Bắc Kạn</option>
+          <option value="Bắc Ninh">Bắc Ninh</option>
+          <option value="Cao Bằng">Cao Bằng</option>
+          <option value="Điện Biên">Điện Biên</option>
+          <option value="Hà Giang">Hà Giang</option>
+          <option value="Hà Nam">Hà Nam</option>
+          <option value="Hải Dương">Hải Dương</option>
+          <option value="Hoà Bình">Hoà Bình</option>
+          <option value="Hưng Yên">Hưng Yên</option>
+          <option value="Lai Châu">Lai Châu</option>
+          <option value="Lạng Sơn">Lạng Sơn</option>
+          <option value="Lào Cai">Lào Cai</option>
+          <option value="Nam Định">Nam Định</option>
+          <option value="Phú Thọ">Phú Thọ</option>
+          <option value="Quảng Ninh">Quảng Ninh</option>
+          <option value="Sơn La">Sơn La</option>
+          <option value="Thái Bình">Thái Bình</option>
+          <option value="Thái Nguyên">Thái Nguyên</option>
+          <option value="Thanh Hóa">Thanh Hóa</option>
+          <option value="Tuyên Quang">Tuyên Quang</option>
+          <option value="Vĩnh Phúc">Vĩnh Phúc</option>
+          <option value="Yên Bái">Yên Bái</option>
+        </optgroup>
+        <optgroup label="Miền Trung">
+          <option value="Bình Định">Bình Định</option>
+          <option value="Bình Thuận">Bình Thuận</option>
+          <option value="Gia Lai">Gia Lai</option>
+          <option value="Hà Tĩnh">Hà Tĩnh</option>
+          <option value="Khánh Hòa">Khánh Hòa</option>
+          <option value="Kon Tum">Kon Tum</option>
+          <option value="Lâm Đồng">Lâm Đồng</option>
+          <option value="Nghệ An">Nghệ An</option>
+          <option value="Ninh Bình">Ninh Bình</option>
+          <option value="Ninh Thuận">Ninh Thuận</option>
+          <option value="Phú Yên">Phú Yên</option>
+          <option value="Quảng Bình">Quảng Bình</option>
+          <option value="Quảng Nam">Quảng Nam</option>
+          <option value="Quảng Ngãi">Quảng Ngãi</option>
+          <option value="Quảng Trị">Quảng Trị</option>
+          <option value="Thừa Thiên - Huế">Thừa Thiên - Huế</option>
+        </optgroup>
+        <optgroup label="Miền Nam">
+          <option value="Bà Rịa - Vũng Tàu">Bà Rịa - Vũng Tàu</option>
+          <option value="Bạc Liêu">Bạc Liêu</option>
+          <option value="Bến Tre">Bến Tre</option>
+          <option value="Bình Dương">Bình Dương</option>
+          <option value="Bình Phước">Bình Phước</option>
+          <option value="Cà Mau">Cà Mau</option>
+          <option value="Đắk Lắk">Đắk Lắk</option>
+          <option value="Đắk Nông">Đắk Nông</option>
+          <option value="Đồng Nai">Đồng Nai</option>
+          <option value="Đồng Tháp">Đồng Tháp</option>
+          <option value="Hậu Giang">Hậu Giang</option>
+          <option value="Kiên Giang">Kiên Giang</option>
+          <option value="Long An">Long An</option>
+          <option value="Tây Ninh">Tây Ninh</option>
+          <option value="Tiền Giang">Tiền Giang</option>
+          <option value="Trà Vinh">Trà Vinh</option>
+          <option value="Vĩnh Long">Vĩnh Long</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <!-- Height Range -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">📏 Chiều Cao:</label>
+      <select id="heightRange" style="width:calc(100%-16px);padding:12px;">
+        <option value="">-- Chọn Chiều Cao --</option>
+        <option value="Dưới 150cm">Dưới 150cm</option>
+        <option value="150-160cm">150-160cm</option>
+        <option value="160-170cm">160-170cm</option>
+        <option value="170-180cm">170-180cm</option>
+        <option value="180-190cm">180-190cm</option>
+        <option value="Trên 190cm">Trên 190cm</option>
+      </select>
+    </div>
+
+    <!-- Body Type -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">💪 Thể Hình:</label>
+      <select id="bodyType" style="width:calc(100%-16px);padding:12px;">
+        <option value="">-- Chọn Thể Hình --</option>
+        <option value="Gầy">Gầy</option>
+        <option value="Vừa">Vừa</option>
+        <option value="Khỏe Khoắn">Khỏe Khoắn</option>
+        <option value="Mũm Mĩm">Mũm Mĩm</option>
+        <option value="Cơ Bắp">Cơ Bắp</option>
+      </select>
+    </div>
+
+    <!-- Looking For -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">💝 Tìm Kiếm:</label>
+      <select id="interested" style="width:calc(100%-16px);padding:12px;">
+        <option value="">-- Chọn --</option>
+        <option value="Mối Quan Hệ Nghiêm Túc">Mối Quan Hệ Nghiêm Túc</option>
+        <option value="Tìm Hiểu">Tìm Hiểu</option>
+        <option value="Bạn Bè">Bạn Bè</option>
+        <option value="Chưa Biết">Chưa Biết</option>
+      </select>
+    </div>
+
+    <!-- Hobbies -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">🎯 Sở Thích (cách nhau bằng dấu phẩy):</label>
+      <textarea id="hobbies" placeholder="Ví dụ: Anime, Game, Đọc sách, Du lịch" style="width:calc(100%-16px);padding:12px;border-radius:15px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:white;font-size:14px;font-family:inherit;height:80px;resize:none;"></textarea>
+    </div>
+
+    <!-- Bio -->
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">💬 Giới Thiệu Bản Thân:</label>
+      <textarea id="bio" placeholder="Chia sẻ một chút về bản thân..." style="width:calc(100%-16px);padding:12px;border-radius:15px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:white;font-size:14px;font-family:inherit;height:100px;resize:none;"></textarea>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display:flex;gap:10px;margin:20px 0;flex-direction:column;">
+      <button onclick="savePartnerProfile()" style="width:calc(100%-16px);margin:0;background:linear-gradient(135deg,#4FACFE,#72DDF7);">✅ Lưu Hồ Sơ</button>
+      <button onclick="location='profile.html'" style="width:calc(100%-16px);margin:0;background:linear-gradient(135deg,rgba(135,206,250,0.6),rgba(100,200,255,0.6));">← Quay Lại</button>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation - Right Side -->
+<div class="nav-right">
+  <a href=home.html style="background:rgba(255,182,193,0.4);">🏠<br>Trang Chủ</a>
+  <a href=profile.html style="background:linear-gradient(135deg,rgba(100,200,255,0.5),rgba(70,130,180,0.5));">👤<br>Trang<br>Cá Nhân</a>
+  <a href=searchpartner.html style="background:linear-gradient(135deg,#FF6B9D,#FF8A80);">🔍<br>Tìm<br>Bạn Đời</a>
+  <a href=contact.html style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞<br>Hỗ Trợ</a>
+  <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪<br>Đăng Xuất</a>
+</div>
+
+<script src=js/core.js></script><script src=js/search.js></script>
+<script>
+checkLogin();
+let me = currentUser();
+document.getElementById('userDisplay').textContent = '👤 ' + me.username;
+
+// Initialize theme
+(function() {
+  var savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+})();
+
+let users = getUsers();
+let myProfile = users.find(u => u.username === me.username);
+
+if (myProfile.partnerProfile) {
+  let p = myProfile.partnerProfile;
+  document.getElementById('fullName').value = p.fullName;
+  document.getElementById('dateOfBirth').value = p.dateOfBirth;
+  document.getElementById('facePhoto').value = p.facePhoto;
+  document.getElementById('personalPhoto').value = p.personalPhoto;
+  document.getElementById('location').value = p.location;
+  document.getElementById('heightRange').value = p.heightRange;
+  document.getElementById('bodyType').value = p.bodyType;
+  document.getElementById('interested').value = p.interested;
+  document.getElementById('hobbies').value = p.hobbies.join(', ');
+  document.getElementById('bio').value = p.bio;
+  
+  updatePhotoPreview('face');
+  updatePhotoPreview('personal');
+} else if (myProfile.height) {
+  // Auto-fill height from registration data
+  autoFillHeightFromRegistration(myProfile.height);
+}
+
+// Auto-fill height from registration data
+function autoFillHeightFromRegistration(heightCm) {
+  let height = parseInt(heightCm);
+  if (!height || isNaN(height)) return;
+  
+  let heightRange = '';
+  if (height < 150) {
+    heightRange = 'Dưới 150cm';
+  } else if (height >= 150 && height < 160) {
+    heightRange = '150-160cm';
+  } else if (height >= 160 && height < 170) {
+    heightRange = '160-170cm';
+  } else if (height >= 170 && height < 180) {
+    heightRange = '170-180cm';
+  } else if (height >= 180 && height < 190) {
+    heightRange = '180-190cm';
+  } else if (height >= 190) {
+    heightRange = 'Trên 190cm';
+  }
+  
+  if (heightRange) {
+    document.getElementById('heightRange').value = heightRange;
+  }
+}
+
+document.getElementById('facePhoto').addEventListener('change', function() {
+  updatePhotoPreview('face');
+});
+
+document.getElementById('personalPhoto').addEventListener('change', function() {
+  updatePhotoPreview('personal');
+});
+
+function updatePhotoPreview(type) {
+  let photoUrl = type === 'face' ? document.getElementById('facePhoto').value : document.getElementById('personalPhoto').value;
+  let previewEl = type === 'face' ? document.getElementById('facePreview') : document.getElementById('personalPreview');
+  
+  if (photoUrl) {
+    previewEl.innerHTML = `<img src="${photoUrl}" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://via.placeholder.com/150?text=Error'">`;
+  }
+}
+
+function handlePhotoUpload(input, type) {
+  let file = input.files[0];
+  if (!file) return;
+  if (!file.type.match(/^image\//)) {
+    alert('⚠️ Vui lòng chọn file ảnh (JPG, PNG, GIF...)');
+    input.value = '';
+    return;
+  }
+  let reader = new FileReader();
+  reader.onload = function(e) {
+    if (type === 'face') {
+      document.getElementById('facePhoto').value = e.target.result;
+      updatePhotoPreview('face');
+    } else {
+      document.getElementById('personalPhoto').value = e.target.result;
+      updatePhotoPreview('personal');
+    }
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+function savePartnerProfile() {
+  let fullName = document.getElementById('fullName').value.trim();
+  let dateOfBirth = document.getElementById('dateOfBirth').value;
+  let facePhoto = document.getElementById('facePhoto').value.trim();
+  let personalPhoto = document.getElementById('personalPhoto').value.trim();
+  let location = document.getElementById('location').value.trim();
+  let heightRange = document.getElementById('heightRange').value;
+  let bodyType = document.getElementById('bodyType').value;
+  let interested = document.getElementById('interested').value;
+  let hobbies = document.getElementById('hobbies').value;
+  let bio = document.getElementById('bio').value.trim();
+  
+  if (!fullName || !dateOfBirth || !facePhoto || !personalPhoto || !location || !heightRange || !bodyType || !interested || !hobbies) {
+    alert('⚠️ Vui lòng điền tất cả các thông tin bắt buộc!');
+    return;
+  }
+  
+  if (!facePhoto.startsWith('http') && !facePhoto.startsWith('data:')) {
+    alert('⚠️ Ảnh mặt phải là URL hợp lệ hoặc file ảnh đã tải lên!');
+    return;
+  }
+  
+  if (!personalPhoto.startsWith('http') && !personalPhoto.startsWith('data:')) {
+    alert('⚠️ Ảnh cá nhân phải là URL hợp lệ hoặc file ảnh đã tải lên!');
+    return;
+  }
+  
+  createPartnerProfile({
+    fullName,
+    dateOfBirth,
+    facePhoto,
+    personalPhoto,
+    location,
+    heightRange,
+    bodyType,
+    interested,
+    hobbies,
+    bio
+  });
+  
+  location = 'profile.html';
+}
+
+function logout() {
+  if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+    localStorage.removeItem('currentUser');
+    location = 'index.html';
+  }
+}
+</script>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dịch Vụ Khách Hàng - Ghép Đôi Anime</title>
+  <link rel=stylesheet href=css/style.css>
+</head>
+<body>
+
+<!-- Header -->
+<div class=header>📞 Dịch Vụ Khách Hàng 📞</div>
+
+<!-- User Info -->
+<div id="userInfo" style="text-align:left;padding:10px 20px;">
+  <span id="userDisplay" style="font-size:14px;opacity:0.8;"></span>
+</div>
+
+<!-- Customer Service Container -->
+<div class=container style="padding:20px;flex-direction:column;max-width:800px;">
+  <!-- Main Service Info -->
+  <div class=card style="width:100%;max-width:700px;">
+    <h2>💬 Liên Hệ Chúng Tôi</h2>
+    
+    <div style="background:rgba(255,255,255,0.08);border-radius:15px;padding:20px;margin:15px 0;">
+      <h3 style="margin-top:0;color:#ffb6c1;">✨ Các Cách Liên Hệ</h3>
+      
+      <!-- Email Support -->
+      <div style="background:rgba(79,172,254,0.15);border-radius:12px;padding:15px;margin:12px 0;border-left:4px solid #4FACFE;">
+        <div style="display:flex;align-items:center;gap:15px;cursor:pointer;" onclick="copyToClipboard('support@matchmaking.vn'); alert('📋 Đã sao chép email!')">
+          <div style="font-size:32px;">📧</div>
+          <div>
+            <h4 style="margin:0;color:#4FACFE;">Email Hỗ Trợ</h4>
+            <p style="margin:5px 0;font-size:14px;">takamasato11@gmail.com</p>
+            <p style="margin:0;font-size:12px;opacity:0.7;">Nhấp để sao chép email</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone Support -->
+      <div style="background:rgba(255,107,157,0.15);border-radius:12px;padding:15px;margin:12px 0;border-left:4px solid #FF6B9D;">
+        <div style="display:flex;align-items:center;gap:15px;cursor:pointer;" onclick="copyToClipboard('+84 (0) 123 456 789'); alert('📋 Đã sao chép số điện thoại!')">
+          <div style="font-size:32px;">☎️</div>
+          <div>
+            <h4 style="margin:0;color:#FF6B9D;">Hỗ Trợ Điện Thoại</h4>
+            <p style="margin:5px 0;font-size:14px;">+84 036652980</p>
+            <p style="margin:0;font-size:12px;opacity:0.7;">Thứ 2 - Chủ nhật, 8AM - 10PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Chat -->
+      <div style="background:rgba(114,221,247,0.15);border-radius:12px;padding:15px;margin:12px 0;border-left:4px solid #72DDF7;">
+        <div style="display:flex;align-items:center;gap:15px;cursor:pointer;" onclick="startLiveChat()">
+          <div style="font-size:32px;">💬</div>
+          <div>
+            <h4 style="margin:0;color:#72DDF7;">Hỗ Trợ Trực Tiếp</h4>
+            <p style="margin:5px 0;font-size:14px;">Chat ngay với chuyên viên</p>
+            <p style="margin:0;font-size:12px;opacity:0.7;">Trả lời trong vòng 5 phút</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Media -->
+      <div style="background:rgba(200,162,200,0.15);border-radius:12px;padding:15px;margin:12px 0;border-left:4px solid #da70d6;">
+        <div style="display:flex;align-items:center;gap:15px;">
+          <div style="font-size:32px;">📱</div>
+          <div>
+            <h4 style="margin:0;color:#da70d6;">Mạng Xã Hội</h4>
+            <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
+              <button onclick="window.open('https://www.facebook.com/profile.php?id=61550681394729')" style="padding:8px 15px;margin:0;font-size:12px;background:linear-gradient(135deg,#1877f2,#0a7cff);">👍 Facebook</button>
+              <button onclick="window.open('https://twitter.com')" style="padding:8px 15px;margin:0;font-size:12px;background:linear-gradient(135deg,#1da1f2,#1a8cd8);">𝕏 Twitter</button>
+              <button onclick="window.open('https://instagram.com')" style="padding:8px 15px;margin:0;font-size:12px;background:linear-gradient(135deg,#e1306c,#fd1d1d);">📷 Instagram</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div style="background:rgba(255,255,255,0.08);border-radius:15px;padding:20px;margin:15px 0;">
+      <h3 style="margin-top:0;color:#4FACFE;">✍️ Gửi Thông Tin Cho Chúng Tôi</h3>
+      
+      <div style="margin:15px 0;">
+        <label style="display:block;margin-bottom:8px;">👤 Tên Của Bạn:</label>
+        <input type="text" id="contactName" placeholder="Nhập tên của bạn" style="width:calc(100%-16px);padding:12px;">
+      </div>
+
+      <div style="margin:15px 0;">
+        <label style="display:block;margin-bottom:8px;">📧 Email:</label>
+        <input type="email" id="contactEmail" placeholder="Nhập email của bạn" style="width:calc(100%-16px);padding:12px;">
+      </div>
+
+      <div style="margin:15px 0;">
+        <label style="display:block;margin-bottom:8px;">📝 Nội Dung Tin Nhắn:</label>
+        <textarea id="contactMessage" placeholder="Mô tả vấn đề hoặc câu hỏi của bạn..." style="width:calc(100%-16px);padding:12px;border-radius:15px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:white;font-size:14px;font-family:inherit;height:120px;resize:none;"></textarea>
+      </div>
+
+      <div style="margin:15px 0;">
+        <label style="display:block;margin-bottom:8px;">⭐ Đánh Giá Dịch Vụ:</label>
+        <div style="display:flex;gap:8px;margin:10px 0;">
+          <input type="radio" name="rating" value="1" id="rate1" style="cursor:pointer;">
+          <label for="rate1" style="font-size:20px;cursor:pointer;">😞</label>
+          
+          <input type="radio" name="rating" value="2" id="rate2" style="cursor:pointer;">
+          <label for="rate2" style="font-size:20px;cursor:pointer;">😐</label>
+          
+          <input type="radio" name="rating" value="3" id="rate3" style="cursor:pointer;">
+          <label for="rate3" style="font-size:20px;cursor:pointer;">😊</label>
+          
+          <input type="radio" name="rating" value="4" id="rate4" style="cursor:pointer;">
+          <label for="rate4" style="font-size:20px;cursor:pointer;">😄</label>
+          
+          <input type="radio" name="rating" value="5" id="rate5" style="cursor:pointer;">
+          <label for="rate5" style="font-size:20px;cursor:pointer;">😍</label>
+        </div>
+      </div>
+
+      <button onclick="submitContactForm()" style="width:calc(100%-16px);margin:0;background:linear-gradient(135deg,#4FACFE,#72DDF7);padding:12px;">✅ Gửi Tin Nhắn</button>
+    </div>
+
+    <!-- FAQ Section -->
+    <div style="background:rgba(255,255,255,0.08);border-radius:15px;padding:20px;margin:15px 0;">
+      <h3 style="margin-top:0;color:#72DDF7;">❓ Câu Hỏi Thường Gặp</h3>
+      
+      <div style="margin:12px 0;cursor:pointer;" onclick="toggleFAQ('faq1')">
+        <div style="background:rgba(255,255,255,0.1);padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;hover:background:rgba(255,255,255,0.15);">
+          <span>🔑 Làm thế nào để đặt lại mật khẩu?</span>
+          <span id="faq1-icon">▼</span>
+        </div>
+        <div id="faq1" style="display:none;padding:12px;margin-top:8px;background:rgba(255,255,255,0.05);border-radius:10px;">
+          Vào trang đăng nhập, nhấp "Quên Mật Khẩu", nhập email của bạn để nhận link đặt lại mật khẩu.
+        </div>
+      </div>
+
+      <div style="margin:12px 0;cursor:pointer;" onclick="toggleFAQ('faq2')">
+        <div style="background:rgba(255,255,255,0.1);padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span>💖 Làm sao gửi yêu cầu ghép đôi?</span>
+          <span id="faq2-icon">▼</span>
+        </div>
+        <div id="faq2" style="display:none;padding:12px;margin-top:8px;background:rgba(255,255,255,0.05);border-radius:10px;">
+          Duyệt hồ sơ trên trang Tìm Bạn Đời, nhấp hồ sơ bạn thích, rồi nhấn nút "❤️ Gửi Yêu Cầu".
+        </div>
+      </div>
+
+      <div style="margin:12px 0;cursor:pointer;" onclick="toggleFAQ('faq3')">
+        <div style="background:rgba(255,255,255,0.1);padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span>🔒 Tài khoản của tôi có an toàn không?</span>
+          <span id="faq3-icon">▼</span>
+        </div>
+        <div id="faq3" style="display:none;padding:12px;margin-top:8px;background:rgba(255,255,255,0.05);border-radius:10px;">
+          Chúng tôi sử dụng mã hóa tiên tiến để bảo vệ dữ liệu của bạn. Không bao giờ chia sẻ mật khẩu với ai.
+        </div>
+      </div>
+
+      <div style="margin:12px 0;cursor:pointer;" onclick="toggleFAQ('faq4')">
+        <div style="background:rgba(255,255,255,0.1);padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span>💬 Tôi có thể chặn ai đó không?</span>
+          <span id="faq4-icon">▼</span>
+        </div>
+        <div id="faq4" style="display:none;padding:12px;margin-top:8px;background:rgba(255,255,255,0.05);border-radius:10px;">
+          Đúng, vào trang Bạn Bè hoặc tin nhắn, nhấp vào menu hồ sơ và chọn "Chặn người dùng".
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation - Right Side -->
+<div class="nav-right">
+  <a href=home.html style="background:rgba(255,182,193,0.4);">🏠<br>Trang Chủ</a>
+  <a href=profile.html style="background:linear-gradient(135deg,rgba(100,200,255,0.5),rgba(70,130,180,0.5));">👤<br>Trang<br>Cá Nhân</a>
+  <a href=searchpartner.html style="background:linear-gradient(135deg,#FF6B9D,#FF8A80);">💕<br>Tìm<br>Bạn Đời</a>
+  <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪<br>Đăng Xuất</a>
+</div>
+
+<script src=js/core.js></script>
+<script>
+checkLogin();
+let me = currentUser();
+document.getElementById('userDisplay').textContent = '👤 ' + me.username;
+
+// Initialize theme
+(function() {
+  var savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+})();
+
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text);
+}
+
+function startLiveChat() {
+  alert('💬 Chất lượng dịch vụ hỗ trợ trực tiếp sẽ được kích hoạt!\n\nChuyên viên sẽ kết nối với bạn trong giây lát.');
+}
+
+function toggleFAQ(id) {
+  let el = document.getElementById(id);
+  let icon = document.getElementById(id + '-icon');
+  
+  if (el.style.display === 'none') {
+    el.style.display = 'block';
+    icon.textContent = '▲';
+  } else {
+    el.style.display = 'none';
+    icon.textContent = '▼';
+  }
+}
+
+function submitContactForm() {
+  let name = document.getElementById('contactName').value.trim();
+  let email = document.getElementById('contactEmail').value.trim();
+  let message = document.getElementById('contactMessage').value.trim();
+  let rating = document.querySelector('input[name="rating"]:checked')?.value || '';
+  
+  if (!name || !email || !message) {
+    alert('⚠️ Vui lòng điền tất cả các thông tin!');
+    return;
+  }
+  
+  if (!email.includes('@')) {
+    alert('⚠️ Email không hợp lệ!');
+    return;
+  }
+  
+  // Store contact form data
+  let contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+  contacts.push({
+    id: Date.now(),
+    name: name,
+    email: email,
+    message: message,
+    rating: rating,
+    timestamp: new Date().toLocaleString('vi-VN')
+  });
+  localStorage.setItem('contacts', JSON.stringify(contacts));
+  
+  alert('✅ Cảm ơn bạn! Tin nhắn của bạn đã được gửi. Chúng tôi sẽ trả lời trong 24 giờ.');
+  
+  // Clear form
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.querySelectorAll('input[name="rating"]').forEach(el => el.checked = false);
+}
+
+function logout() {
+  if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+    localStorage.removeItem('currentUser');
+    location = 'index.html';
+  }
+}
+</script>
+
+</body>
+</html>

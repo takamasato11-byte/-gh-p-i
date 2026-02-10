@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📰 Bài Viết và Tin Tức - Ghép Đôi Anime</title>
+  <link rel=stylesheet href=css/style.css>
+</head>
+<body>
+
+<!-- Header -->
+<div class=header>📰 Bài Viết và Tin Tức 📰</div>
+
+<!-- User Info -->
+<div id="userInfo" style="text-align:left;padding:10px 20px;">
+  <span id="userDisplay" style="font-size:14px;opacity:0.8;"></span>
+</div>
+
+<!-- Admin Panel Container -->
+<div class=container style="padding:20px;flex-direction:column;max-width:900px;">
+  
+  <!-- Create Article Section -->
+  <div class=card style="width:100%;max-width:850px;padding:25px;margin-bottom:20px;">
+    <h2>✍️ Tạo Bài Viết Mới</h2>
+    
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">📌 Tiêu Đề Bài Viết:</label>
+      <input type="text" id="articleTitle" placeholder="Nhập tiêu đề bài viết" style="width:calc(100%-16px);padding:12px;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:white;">
+    </div>
+
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">🏷️ Danh Mục:</label>
+      <select id="articleCategory" style="width:calc(100%-16px);padding:12px;background:linear-gradient(135deg,rgba(255,165,0,0.3),rgba(255,200,100,0.3));border:2px solid rgba(255,165,0,0.6);color:white;border-radius:10px;">
+        <option value="">-- Chọn Danh Mục --</option>
+        <option value="Tin Tức">📢 Tin Tức</option>
+        <option value="Hướng Dẫn">📖 Hướng Dẫn</option>
+        <option value="Kinh Nghiệm">💡 Kinh Nghiệm</option>
+        <option value="Sự Kiện">🎉 Sự Kiện</option>
+        <option value="Lời Khuyên">❤️ Lời Khuyên</option>
+        <option value="Giới Thiệu">👥 Giới Thiệu</option>
+      </select>
+    </div>
+
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">🖼️ Ảnh Bìa:</label>
+      <input type="text" id="articleImage" placeholder="https://example.com/image.jpg" style="width:calc(100%-16px);padding:12px;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:white;">
+      <input type="file" id="articleImageFile" accept="image/*" style="display:none;" onchange="handleArticleImageUpload(this)">
+      <button type="button" onclick="document.getElementById('articleImageFile').click()" style="margin-top:8px;padding:8px 12px;">📤 Tải ảnh lên</button>
+    </div>
+
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">📝 Nội Dung Bài Viết:</label>
+      <textarea id="articleContent" placeholder="Viết nội dung bài viết của bạn..." style="width:calc(100%-16px);padding:12px;border-radius:15px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:white;font-size:14px;font-family:inherit;height:200px;resize:none;"></textarea>
+    </div>
+
+    <div style="margin:15px 0;">
+      <label style="display:block;margin-bottom:8px;">✨ Tóm Tắt (mô tả ngắn):</label>
+      <textarea id="articleSummary" placeholder="Viết mô tả ngắn về bài viết..." style="width:calc(100%-16px);padding:12px;border-radius:15px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:white;font-size:14px;font-family:inherit;height:80px;resize:none;"></textarea>
+    </div>
+
+    <div style="display:flex;gap:10px;margin:20px 0;">
+      <button onclick="publishArticle()" style="flex:1;background:linear-gradient(135deg,#FF6B9D,#FF8A80);padding:12px;font-weight:bold;">🚀 Đăng Bài Viết</button>
+      <button onclick="clearArticleForm()" style="flex:1;background:linear-gradient(135deg,rgba(100,100,100,0.5),rgba(80,80,80,0.5));padding:12px;">🔄 Xóa</button>
+    </div>
+  </div>
+
+  <!-- Articles List Section -->
+  <div class=card style="width:100%;max-width:850px;padding:25px;">
+    <h2>📚 Danh Sách Bài Viết</h2>
+    <input type="text" id="searchArticle" placeholder="🔍 Tìm bài viết..." style="width:calc(100%-16px);padding:12px;margin-bottom:15px;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:white;" oninput="filterArticles()">
+    <div id="articlesList" style="display:grid;grid-template-columns:1fr;gap:15px;">
+      <div style="text-align:center;padding:30px;opacity:0.5;">📭 Chưa có bài viết nào</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation - Right Side -->
+<div class="nav-right">
+  <a href=home.html style="background:rgba(255,182,193,0.4);">🏠<br>Trang Chủ</a>
+  <a href=profile.html style="background:linear-gradient(135deg,rgba(100,200,255,0.5),rgba(70,130,180,0.5));">👤<br>Trang<br>Cá Nhân</a>
+  <a href=articles.html style="background:linear-gradient(135deg,rgba(255,165,0,0.5),rgba(255,200,100,0.5));">📰<br>Bài Viết</a>
+  <a href=contact.html style="background:linear-gradient(135deg,rgba(100,200,255,0.5),rgba(100,255,200,0.5));">📞<br>Hỗ Trợ</a>
+  <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪<br>Đăng Xuất</a>
+</div>
+
+<script src=js/core.js></script>
+<script>
+checkLogin();
+let me = currentUser();
+document.getElementById('userDisplay').textContent = '👤 ' + me.username + ' | 📰 Quản Lý Bài Viết';
+
+function handleArticleImageUpload(input) {
+  let file = input.files[0];
+  if (!file) return;
+  if (!file.type.match(/^image\//)) {
+    alert('⚠️ Vui lòng chọn file ảnh (JPG, PNG, GIF...)');
+    input.value = '';
+    return;
+  }
+  let reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('articleImage').value = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+function publishArticle() {
+  let title = document.getElementById('articleTitle').value.trim();
+  let category = document.getElementById('articleCategory').value;
+  let image = document.getElementById('articleImage').value.trim();
+  let content = document.getElementById('articleContent').value.trim();
+  let summary = document.getElementById('articleSummary').value.trim();
+
+  if (!title || !category || !image || !content || !summary) {
+    alert('⚠️ Vui lòng điền tất cả các thông tin!');
+    return;
+  }
+
+  if (!image.startsWith('http') && !image.startsWith('data:')) {
+    alert('⚠️ Ảnh bìa phải là URL hợp lệ hoặc file ảnh đã tải lên!');
+    return;
+  }
+
+  let articles = JSON.parse(localStorage.getItem('articles')) || [];
+  
+  articles.push({
+    id: Date.now(),
+    author: me.username,
+    title: title,
+    category: category,
+    image: image,
+    content: content,
+    summary: summary,
+    createdAt: new Date().toLocaleString('vi-VN'),
+    views: 0,
+    likes: 0
+  });
+
+  localStorage.setItem('articles', JSON.stringify(articles));
+  alert('✅ Bài viết đã được đăng thành công!');
+  clearArticleForm();
+  loadArticles();
+}
+
+function clearArticleForm() {
+  document.getElementById('articleTitle').value = '';
+  document.getElementById('articleCategory').value = '';
+  document.getElementById('articleImage').value = '';
+  document.getElementById('articleContent').value = '';
+  document.getElementById('articleSummary').value = '';
+}
+
+function loadArticles() {
+  let articles = JSON.parse(localStorage.getItem('articles')) || [];
+  let articlesHTML = '';
+
+  if (articles.length === 0) {
+    document.getElementById('articlesList').innerHTML = '<div style="text-align:center;padding:30px;opacity:0.5;">📭 Chưa có bài viết nào</div>';
+    return;
+  }
+
+  // Sort by newest first
+  articles.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  articles.forEach(article => {
+    const categoryIcon = {
+      'Tin Tức': '📢',
+      'Hướng Dẫn': '📖',
+      'Kinh Nghiệm': '💡',
+      'Sự Kiện': '🎉',
+      'Lời Khuyên': '❤️',
+      'Giới Thiệu': '👥'
+    };
+
+    articlesHTML += `
+      <div style="background:rgba(255,255,255,0.08);border-radius:15px;padding:20px;border-left:5px solid #FF6B9D;animation:slideInUp 0.6s ease-out backwards;">
+        <div style="display:flex;gap:15px;align-items:flex-start;">
+          <img src="${article.image}" style="width:120px;height:80px;border-radius:10px;object-fit:cover;cursor:pointer;" onclick="editArticle(${article.id})">
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;">
+              <div>
+                <h3 style="margin:0 0 5px 0;color:#FF6B9D;">${categoryIcon[article.category] || '📄'} ${article.title}</h3>
+                <p style="margin:0;font-size:12px;opacity:0.6;">👤 ${article.author} | 📅 ${article.createdAt}</p>
+              </div>
+              <button onclick="deleteArticle(${article.id})" style="background:rgba(255,100,100,0.3);padding:6px 12px;font-size:12px;border-radius:8px;">🗑️ Xóa</button>
+            </div>
+            <p style="margin:10px 0;font-size:14px;opacity:0.8;">${article.summary}</p>
+            <div style="display:flex;gap:15px;font-size:12px;opacity:0.6;">
+              <span>👁️ ${article.views || 0} lượt xem</span>
+              <span>❤️ ${article.likes || 0} lượt thích</span>
+              <span style="color:#4FACFE;cursor:pointer;" onclick="viewFullArticle(${article.id})">📖 Đọc tiếp →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('articlesList').innerHTML = articlesHTML;
+}
+
+function deleteArticle(id) {
+  if (confirm('Bạn chắc chắn muốn xóa bài viết này?')) {
+    let articles = JSON.parse(localStorage.getItem('articles')) || [];
+    articles = articles.filter(a => a.id !== id);
+    localStorage.setItem('articles', JSON.stringify(articles));
+    alert('✅ Bài viết đã được xóa!');
+    loadArticles();
+  }
+}
+
+function editArticle(id) {
+  let articles = JSON.parse(localStorage.getItem('articles')) || [];
+  let article = articles.find(a => a.id === id);
+  
+  if (article && article.author === me.username) {
+    document.getElementById('articleTitle').value = article.title;
+    document.getElementById('articleCategory').value = article.category;
+    document.getElementById('articleImage').value = article.image;
+    document.getElementById('articleContent').value = article.content;
+    document.getElementById('articleSummary').value = article.summary;
+    
+    deleteArticle(id);
+    document.getElementById('articleTitle').focus();
+  } else {
+    alert('⚠️ Bạn chỉ có thể chỉnh sửa bài viết của mình!');
+  }
+}
+
+function viewFullArticle(id) {
+  let articles = JSON.parse(localStorage.getItem('articles')) || [];
+  let article = articles.find(a => a.id === id);
+  
+  if (article) {
+    article.views = (article.views || 0) + 1;
+    localStorage.setItem('articles', JSON.stringify(articles));
+    
+    let content = `
+    <div style="background:rgba(255,255,255,0.1);border-radius:15px;padding:30px;max-height:600px;overflow-y:auto;">
+      <h2>${article.title}</h2>
+      <div style="font-size:12px;opacity:0.7;margin-bottom:20px;">
+        <p>👤 Tác giả: ${article.author}</p>
+        <p>📅 Ngày: ${article.createdAt}</p>
+        <p>🏷️ Danh mục: ${article.category}</p>
+        <p>👁️ Lượt xem: ${article.views}</p>
+      </div>
+      <img src="${article.image}" style="width:100%;max-height:300px;border-radius:10px;object-fit:cover;margin-bottom:20px;">
+      <div style="line-height:1.6;white-space:pre-wrap;">${article.content}</div>
+    </div>
+    `;
+    
+    alert(content);
+    loadArticles();
+  }
+}
+
+function filterArticles() {
+  let searchTerm = document.getElementById('searchArticle').value.toLowerCase();
+  let articles = JSON.parse(localStorage.getItem('articles')) || [];
+  
+  articles = articles.filter(a => 
+    a.title.toLowerCase().includes(searchTerm) || 
+    a.summary.toLowerCase().includes(searchTerm) ||
+    a.category.toLowerCase().includes(searchTerm)
+  );
+
+  if (articles.length === 0) {
+    document.getElementById('articlesList').innerHTML = '<div style="text-align:center;padding:30px;opacity:0.5;">🔍 Không tìm thấy bài viết nào</div>';
+    return;
+  }
+
+  let articlesHTML = '';
+  articles.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  articles.forEach(article => {
+    const categoryIcon = {
+      'Tin Tức': '📢',
+      'Hướng Dẫn': '📖',
+      'Kinh Nghiệm': '💡',
+      'Sự Kiện': '🎉',
+      'Lời Khuyên': '❤️',
+      'Giới Thiệu': '👥'
+    };
+
+    articlesHTML += `
+      <div style="background:rgba(255,255,255,0.08);border-radius:15px;padding:20px;border-left:5px solid #FF6B9D;">
+        <div style="display:flex;gap:15px;align-items:flex-start;">
+          <img src="${article.image}" style="width:120px;height:80px;border-radius:10px;object-fit:cover;cursor:pointer;" onclick="viewFullArticle(${article.id})">
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;">
+              <div>
+                <h3 style="margin:0 0 5px 0;color:#FF6B9D;">${categoryIcon[article.category] || '📄'} ${article.title}</h3>
+                <p style="margin:0;font-size:12px;opacity:0.6;">👤 ${article.author} | 📅 ${article.createdAt}</p>
+              </div>
+            </div>
+            <p style="margin:10px 0;font-size:14px;opacity:0.8;">${article.summary}</p>
+            <div style="display:flex;gap:15px;font-size:12px;opacity:0.6;">
+              <span>👁️ ${article.views || 0} lượt xem</span>
+              <span>❤️ ${article.likes || 0} lượt thích</span>
+              <span style="color:#4FACFE;cursor:pointer;" onclick="viewFullArticle(${article.id})">📖 Đọc tiếp →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('articlesList').innerHTML = articlesHTML;
+}
+
+// Load articles on page load
+loadArticles();
+
+// Initialize theme
+(function() {
+  var savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+})();
+
+function logout() {
+  if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+    localStorage.removeItem('currentUser');
+    location = 'index.html';
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+<link rel=stylesheet href=css/style.css>
+
+<!-- Header -->
+<div class=header>👤 Trang Hồ Sơ Công Khai 👤</div>
+
+<!-- User Info -->
+<div id="userInfo" style="text-align:left;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;">
+  <span id="userDisplay" style="font-size:14px;opacity:0.8;"></span>
+  <div style="display:flex;gap:10px;">
+    <a href="requests.html" id="notificationBtn" style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));position:relative;padding:8px 15px;border-radius:20px;">
+      🔔
+      <span id="notificationBadge" style="display:none;position:absolute;top:-5px;right:-5px;background:#ff1493;color:white;border-radius:50%;width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:bold;"></span>
+    </a>
+    <a href="contact.html" style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞 Hỗ Trợ Khách Hàng</a>
+    <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪 Đăng Xuất</a>
+  </div>
+</div>
+
+<!-- Public Profile Card -->
+<div class=container style="padding:20px;">
+  <div class=card style="width:100%;max-width:500px;">
+    <!-- Profile Picture Section -->
+    <div style="text-align:center;margin:20px 0;">
+      <img id=publicAvatar class="avatar" src="" alt="Avatar" style="width:150px;height:150px;">
+    </div>
+
+    <!-- Profile Info -->
+    <div style="background:rgba(255,255,255,0.08);border-radius:15px;padding:20px;margin:20px 0;">
+      <div style="margin:15px 0;padding:10px;background:rgba(255,255,255,0.05);border-radius:10px;">
+        <p style="font-size:13px;opacity:0.7;margin:0;">👤 Tên Người Dùng:</p>
+        <h3 id=publicUsername style="margin:5px 0;color:#ffb6c1;"></h3>
+      </div>
+
+      <div style="margin:15px 0;padding:10px;background:rgba(255,255,255,0.05);border-radius:10px;">
+        <p style="font-size:13px;opacity:0.7;margin:0;">🎯 Sở Thích:</p>
+        <p id=publicInterest style="margin:8px 0;font-size:16px;"></p>
+      </div>
+
+      <div style="margin:15px 0;">
+        <p style="font-size:13px;opacity:0.8;margin:0 0 10px 0;">📊 Thống Kê:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;">
+          <div style="background:rgba(255,182,193,0.3);border-radius:10px;padding:10px;">
+            <div style="font-size:18px;font-weight:bold;color:#ffb6c1;">💖</div>
+            <div id=publicMatchCount style="font-size:14px;opacity:0.8;">0</div>
+            <div style="font-size:11px;opacity:0.6;">Ghép Đôi</div>
+          </div>
+          <div style="background:rgba(200,162,200,0.3);border-radius:10px;padding:10px;">
+            <div style="font-size:18px;font-weight:bold;color:#da70d6;">👫</div>
+            <div id=publicFriendCount style="font-size:14px;opacity:0.8;">0</div>
+            <div style="font-size:11px;opacity:0.6;">Bạn Bè</div>
+          </div>
+          <div style="background:rgba(255,215,0,0.3);border-radius:10px;padding:10px;">
+            <div style="font-size:18px;font-weight:bold;color:#ffd700;">⭐</div>
+            <div id=publicRequestCount style="font-size:14px;opacity:0.8;">0</div>
+            <div style="font-size:11px;opacity:0.6;">Lời Mời</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display:flex;gap:10px;margin:20px 0;flex-direction:column;">
+      <div style="display:flex;gap:10px;">
+        <button id=matchBtn onclick="sendMatchRequest()" style="flex:1;background:linear-gradient(135deg,#ff69b4,#ff1493);">❤️ Ghép Đôi</button>
+        <button id=friendBtn onclick="sendFriendRequestFromProfile()" style="flex:1;background:linear-gradient(135deg,rgba(100,200,255,0.6),rgba(70,130,180,0.6));">👫 Kết Bạn</button>
+      </div>
+      <button onclick="goBack()" style="width:calc(100% - 16px);margin:0;background:linear-gradient(135deg,rgba(135,206,250,0.6),rgba(100,200,255,0.6));">← Quay Lại</button>
+    </div>
+    
+    <!-- Status Message -->
+    <div id=statusMessage style="text-align:center;padding:10px;font-size:13px;"></div>
+  </div>
+</div>
+
+<!-- User's Public Posts -->
+<div class=container style="padding:0;">
+  <div style="width:100%;text-align:center;margin:30px 0 10px 0;">
+    <h2 style="color:white;text-shadow:2px 2px 4px rgba(0,0,0,0.3);">📝 Bài Viết Công Khai</h2>
+  </div>
+  <div id="userPostsContainer" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="card" style="width:90%;text-align:center;">
+      <p>Người dùng này chưa có bài viết công khai</p>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation - Right Side -->
+<div class="nav-right">
+  <a href=home.html style="background:rgba(255,182,193,0.4);">🏠<br>Trang Chủ</a>
+  <a href=searchpartner.html style="background:linear-gradient(135deg,#FF6B9D,#FF8A80);">💕<br>Tìm<br>Bạn Đời</a>
+  <a href=profile.html style="background:linear-gradient(135deg,rgba(100,200,255,0.5),rgba(70,130,180,0.5));">👤<br>Trang<br>Cá Nhân</a>
+  <a href=contact.html style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞<br>Hỗ Trợ</a>
+  <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪<br>Đăng Xuất</a>
+</div>
+
+<script src=js/core.js></script><script src=js/posts.js></script>
+<script>
+let viewingUsername = localStorage.getItem('viewProfile');
+
+if (!viewingUsername) {
+  alert("❌ Lỗi: Không tìm thấy hồ sơ!");
+  location = 'home.html';
+}
+
+// Initialize theme
+(function() {
+  var savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+})();
+
+let users = getUsers();
+let viewedUser = users.find(u => u.username === viewingUsername);
+let me = currentUser();
+
+if (!viewedUser) {
+  alert("❌ Người dùng không tồn tại!");
+  location = 'home.html';
+}
+
+// Populate profile data
+document.getElementById('publicAvatar').src = viewedUser.avatar;
+document.getElementById('publicUsername').textContent = viewedUser.username;
+document.getElementById('publicInterest').textContent = viewedUser.interest || 'Không xác định';
+document.getElementById('publicMatchCount').textContent = (viewedUser.matches ? viewedUser.matches.length : 0);
+document.getElementById('publicFriendCount').textContent = (viewedUser.friends ? viewedUser.friends.length : 0);
+document.getElementById('publicRequestCount').textContent = (viewedUser.friendRequests ? viewedUser.friendRequests.length : 0);
+document.getElementById('userDisplay').textContent = '👤 ' + me.username;
+
+let myProfile = users.find(u => u.username === me.username);
+
+// Update notification button
+updateNotificationButton();
+setInterval(updateNotificationButton, 2000);
+if (!myProfile.friends) myProfile.friends = [];
+if (!myProfile.sentFriendRequests) myProfile.sentFriendRequests = [];
+if (!myProfile.friendRequests) myProfile.friendRequests = [];
+if (!myProfile.likes) myProfile.likes = [];
+if (!viewedUser.friendRequests) viewedUser.friendRequests = [];
+if (!viewedUser.likes) viewedUser.likes = [];
+
+// Update button states based on relationship
+updateButtonStates();
+
+function updateButtonStates() {
+  const isFriend = myProfile.friends.includes(viewingUsername);
+  const sentFriendRequest = myProfile.sentFriendRequests.includes(viewingUsername);
+  const receivedFriendRequest = viewedUser.friendRequests.includes(me.username);
+  const sentMatchRequest = myProfile.likes.includes(viewingUsername);
+  const receivedMatchRequest = viewedUser.likes.includes(me.username);
+  const isMe = me.username === viewingUsername;
+  
+  const matchBtn = document.getElementById('matchBtn');
+  const friendBtn = document.getElementById('friendBtn');
+  const statusMsg = document.getElementById('statusMessage');
+  
+  if (isMe) {
+    matchBtn.style.display = 'none';
+    friendBtn.style.display = 'none';
+    statusMsg.innerHTML = '<p style="color:#ffb6c1;">👤 Đây là hồ sơ của bạn</p>';
+  } else if (isFriend) {
+    matchBtn.style.display = 'none';
+    friendBtn.textContent = '👫 Bạn Bè';
+    friendBtn.disabled = true;
+    friendBtn.style.opacity = '0.6';
+    statusMsg.innerHTML = '<p style="color:#90ee90;">✅ Bạn đã là bạn bè với người này</p>';
+  } else if (sentFriendRequest) {
+    matchBtn.style.display = 'none';
+    friendBtn.textContent = '⏳ Đã Gửi Lời Mời';
+    friendBtn.disabled = true;
+    friendBtn.style.opacity = '0.6';
+    statusMsg.innerHTML = '<p style="color:#ffd700;">⏳ Lời mời kết bạn đang chờ phản hồi</p>';
+  } else if (receivedFriendRequest) {
+    matchBtn.style.display = 'none';
+    friendBtn.textContent = '✅ Chấp Nhận Bạn';
+    friendBtn.onclick = function() { acceptFriendRequestFromProfile(); };
+    statusMsg.innerHTML = '<p style="color:#90ee90;">👋 Người này đã gửi lời mời kết bạn cho bạn!</p>';
+  } else if (sentMatchRequest) {
+    matchBtn.textContent = '✅ Đã Gửi Yêu Cầu';
+    matchBtn.disabled = true;
+    matchBtn.style.opacity = '0.6';
+    friendBtn.textContent = '👫 Kết Bạn';
+    friendBtn.disabled = false;
+    friendBtn.style.opacity = '1';
+    friendBtn.onclick = function() { sendFriendRequestFromProfile(); };
+    statusMsg.innerHTML = '<p style="color:#ff69b4;">💌 Yêu cầu ghép đôi đã được gửi</p>';
+  } else {
+    matchBtn.style.display = 'block';
+    friendBtn.style.display = 'block';
+    matchBtn.disabled = false;
+    matchBtn.style.opacity = '1';
+    friendBtn.disabled = false;
+    friendBtn.style.opacity = '1';
+    statusMsg.innerHTML = '';
+  }
+}
+
+function sendMatchRequest() {
+  viewedUser.likes.push(me.username);
+  saveUsers(users);
+  
+  alert(`💌 Yêu cầu ghép đôi đã được gửi đến ${viewingUsername}!`);
+  updateButtonStates();
+}
+
+function sendFriendRequestFromProfile() {
+  if (!myProfile.sentFriendRequests) myProfile.sentFriendRequests = [];
+  if (!viewedUser.friendRequests) viewedUser.friendRequests = [];
+  
+  myProfile.sentFriendRequests.push(viewingUsername);
+  viewedUser.friendRequests.push(me.username);
+  saveUsers(users);
+  
+  alert(`👫 Lời mời kết bạn đã được gửi đến ${viewingUsername}!`);
+  updateButtonStates();
+}
+
+function acceptFriendRequestFromProfile() {
+  if (!myProfile.friends) myProfile.friends = [];
+  if (!viewedUser.friends) viewedUser.friends = [];
+  if (!myProfile.chat) myProfile.chat = {};
+  if (!viewedUser.chat) viewedUser.chat = {};
+  
+  if (!myProfile.friends.includes(viewingUsername)) {
+    myProfile.friends.push(viewingUsername);
+  }
+  if (!viewedUser.friends.includes(me.username)) {
+    viewedUser.friends.push(me.username);
+  }
+  
+  if (!myProfile.chat[viewingUsername]) {
+    myProfile.chat[viewingUsername] = [];
+  }
+  if (!viewedUser.chat[me.username]) {
+    viewedUser.chat[me.username] = [];
+  }
+  
+  myProfile.friendRequests = myProfile.friendRequests.filter(n => n !== viewingUsername);
+  viewedUser.sentFriendRequests = viewedUser.sentFriendRequests.filter(n => n !== me.username);
+  
+  saveUsers(users);
+  alert(`💕 ${viewingUsername} đã trở thành bạn bè của bạn!`);
+  updateButtonStates();
+}
+
+function goBack() {
+  localStorage.removeItem('viewProfile');
+  location = 'home.html';
+}
+
+function logout() {
+  if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('viewProfile');
+    location = 'index.html';
+  }
+}
+
+// Load user's public posts
+function loadUserPosts() {
+  let postsHtml = '';
+  
+  if (!viewedUser.posts || viewedUser.posts.length === 0) {
+    postsHtml = '<div class="card" style="width:90%;text-align:center;"><p>📝 Người dùng chưa có bài viết công khai</p></div>';
+  } else {
+    postsHtml = viewedUser.posts.map((post, idx) => {
+      let reactionsHtml = '';
+      const stickers = ['❤️', '😍', '🔥', '👏', '😂', '😮', '😢', '😡'];
+      
+      for (let sticker of stickers) {
+        let count = post.reactions[sticker] ? post.reactions[sticker].length : 0;
+        let isReacted = post.reactions[sticker] && post.reactions[sticker].includes(me.username);
+        
+        reactionsHtml += `
+          <div class="sticker-reaction ${isReacted ? 'active' : ''}" 
+               onclick="addReaction(${post.id}, '${sticker}')" 
+               title="${count} người">
+            ${sticker} <span style="font-size:12px;margin-left:2px;">${count > 0 ? count : ''}</span>
+          </div>
+        `;
+      }
+      
+      return `
+        <div class="post-card" style="animation-delay:${idx * 0.1}s;">
+          <div class="post-header">
+            <img src="${post.avatar}" class="post-avatar" alt="Avatar">
+            <div>
+              <div class="post-username">👤 ${post.username}</div>
+              <div style="font-size:12px;opacity:0.7;">🎯 ${post.interest}</div>
+            </div>
+          </div>
+          
+          <div class="post-content">${post.content}</div>
+          
+          ${post.sticker ? `<div class="post-sticker">${post.sticker}</div>` : ''}
+          
+          <div style="font-size:12px;opacity:0.6;margin-top:8px;">
+            ⏰ ${post.timestamp}
+          </div>
+          
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">
+            <div class="post-actions">
+              ${reactionsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  document.getElementById('userPostsContainer').innerHTML = postsHtml;
+}
+
+loadUserPosts();
+</script>

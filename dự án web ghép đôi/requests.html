@@ -1,0 +1,177 @@
+
+<link rel=stylesheet href=css/style.css>
+
+<!-- Header -->
+<div class=header>💭 Yêu Cầu 💭</div>
+
+<!-- User Info & Navigation -->
+<div id="userInfo" style="text-align:center;padding:10px 20px;">
+  <span id="userDisplay" style="font-size:14px;opacity:0.8;"></span>
+</div>
+
+<!-- Friend Requests Section -->
+<div style="text-align:center;padding:10px 20px;">
+  <h3 style="color:#90ee90;">👥 Lời Mời Kết Bạn</h3>
+  <div class=container id=friendRequests style="flex-direction:column;width:100%;"></div>
+</div>
+
+<!-- Match Requests Section -->
+<div style="text-align:center;padding:10px 20px;border-top:2px solid rgba(255,255,255,0.1);margin-top:10px;">
+  <h3 style="color:#ffb6c1;">💕 Yêu Cầu Ghép Đôi</h3>
+  <div class=container id=matchRequests style="flex-direction:column;width:100%;"></div>
+</div>
+
+<!-- Navigation - Right Side -->
+<div class="nav-right">
+<a href=home.html style="background:rgba(255,182,193,0.4);">🏠<br>Trang Chủ</a>
+<a href=friends.html style="background:linear-gradient(135deg,rgba(200,162,200,0.5),rgba(186,85,211,0.5));">👫<br>Bạn Bè</a>
+<a href=searchpartner.html style="background:linear-gradient(135deg,#FF6B9D,#FF8A80);">💕<br>Tìm<br>Bạn Đời</a>
+<a href=profile.html style="background:linear-gradient(135deg,rgba(100,200,255,0.5),rgba(70,130,180,0.5));">👤<br>Trang<br>Cá Nhân</a>
+<a href=rank.html style="background:linear-gradient(135deg,rgba(255,215,0,0.4),rgba(255,165,0,0.4));">🏆<br>Xếp<br>Hạng</a>
+<a href=chat.html style="background:linear-gradient(135deg,rgba(135,206,250,0.4),rgba(100,200,255,0.4));">💬<br>Nhắn Tin</a>
+<a href=contact.html style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞<br>Hỗ Trợ</a>
+<a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪<br>Đăng Xuất</a>
+</div>
+
+<script src=js/core.js></script><script src=js/friends.js></script>
+<script>
+checkLogin();
+document.getElementById('userDisplay').textContent='👤 '+currentUser().username;
+
+// Load friend requests
+loadFriendRequests();
+
+// Load match requests (from match.js)
+loadMatchRequests();
+
+// Update notification button
+updateNotificationButton();
+setInterval(updateNotificationButton, 2000);
+
+// Initialize theme
+(function() {
+  var savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+})();
+
+// Load friend requests
+function loadFriendRequests() {
+  let users = getUsers();
+  let me = currentUser();
+  let myProfile = users.find(x => x.username === me.username);
+  let container = document.getElementById('friendRequests');
+  
+  if (!myProfile.friendRequests || myProfile.friendRequests.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.6);font-size:13px;">
+        <p>📭 Chưa có lời mời kết bạn nào</p>
+      </div>`;
+    return;
+  }
+  
+  container.innerHTML = '';
+  myProfile.friendRequests.forEach((requesterName, index) => {
+    let requester = users.find(u => u.username === requesterName);
+    
+    if (requester) {
+      container.innerHTML += `
+        <div class="card match-card" style="animation:slideInUp 0.6s ease-out backwards;animation-delay:${index * 0.15}s;">
+          <img class="avatar" src="${requester.avatar}" alt="${requesterName}">
+          <h3>${requesterName}</h3>
+          <p style="color:#90ee90;margin:5px 0;">🎯 ${requester.interest}</p>
+          <p style="color:rgba(255,255,255,0.7);font-size:12px;margin:10px 0;">👋 Muốn kết bạn với bạn!</p>
+          <div style="display:flex;gap:8px;margin:12px 0;">
+            <button onclick="acceptFriendRequest('${requesterName}')" style="flex:1;background:linear-gradient(135deg,#90ee90,#32cd32);margin:0;">✅ Chấp Nhận</button>
+            <button onclick="declineFriendRequest('${requesterName}')" style="flex:1;background:linear-gradient(135deg,#ff6b9d,#ff1493);margin:0;">❌ Từ Chối</button>
+          </div>
+        </div>`;
+    }
+  });
+}
+
+// Load match requests (original functionality from match.js)
+function loadMatchRequests() {
+  let users = getUsers();
+  let me = currentUser();
+  let myProfile = users.find(x => x.username === me.username);
+  let container = document.getElementById('matchRequests');
+  
+  if (!myProfile.likes || myProfile.likes.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.6);font-size:13px;">
+        <p>💌 Chưa có yêu cầu ghép đôi nào</p>
+      </div>`;
+    return;
+  }
+  
+  container.innerHTML = '';
+  myProfile.likes.forEach((requesterName, index) => {
+    let requester = users.find(u => u.username === requesterName);
+    
+    if (requester) {
+      container.innerHTML += `
+        <div class="card match-card" style="animation:slideInUp 0.6s ease-out backwards;animation-delay:${index * 0.15}s;">
+          <img class="avatar" src="${requester.avatar}" alt="${requesterName}">
+          <h3>${requesterName}</h3>
+          <p style="color:#ffb6c1;margin:5px 0;">🎯 ${requester.interest}</p>
+          <p style="color:rgba(255,255,255,0.7);font-size:12px;margin:10px 0;">💝 Họ muốn kết nối với bạn!</p>
+          <div style="display:flex;gap:8px;margin:12px 0;">
+            <button onclick="acceptMatch('${requesterName}')" style="flex:1;background:linear-gradient(135deg,#90ee90,#32cd32);margin:0;">✅ Chấp Nhận</button>
+            <button onclick="declineMatch('${requesterName}')" style="flex:1;background:linear-gradient(135deg,#ff6b9d,#ff1493);margin:0;">❌ Từ Chối</button>
+          </div>
+        </div>`;
+    }
+  });
+}
+
+// Accept match request (from match.js)
+function acceptMatch(username) {
+  let users = getUsers();
+  let me = currentUser();
+  let myProfile = users.find(x => x.username === me.username);
+  let theirProfile = users.find(x => x.username === username);
+  
+  if (!myProfile.matches) myProfile.matches = [];
+  if (!theirProfile.matches) theirProfile.matches = [];
+  if (!myProfile.chat) myProfile.chat = {};
+  if (!theirProfile.chat) theirProfile.chat = {};
+  
+  // Create match
+  myProfile.matches.push(username);
+  theirProfile.matches.push(me.username);
+  
+  // Initialize chat
+  myProfile.chat[username] = [];
+  theirProfile.chat[me.username] = [];
+  
+  // Remove from likes
+  myProfile.likes = myProfile.likes.filter(n => n !== username);
+  
+  saveUsers(users);
+  localStorage.setItem("chatWith", username);
+  alert(`💕 Bạn đã ghép với ${username}! Hãy bắt đầu trò chuyện!`);
+  location = "chat.html";
+}
+
+// Decline match request (from match.js)
+function declineMatch(username) {
+  let users = getUsers();
+  let me = currentUser();
+  let myProfile = users.find(x => x.username === me.username);
+  
+  // Remove from likes
+  myProfile.likes = myProfile.likes.filter(n => n !== username);
+  saveUsers(users);
+  
+  alert(`Từ chối yêu cầu ghép đôi của ${username}`);
+  location.reload();
+}
+
+function logout(){
+ if(confirm('Bạn có chắc chắn muốn đăng xuất?')){
+  localStorage.removeItem('currentUser');
+  location='index.html';
+ }
+}

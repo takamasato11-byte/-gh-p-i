@@ -1,0 +1,163 @@
+<link rel=stylesheet href=css/style.css>
+
+<!-- Header -->
+<div class=header>👤 Trang Cá Nhân 👤</div>
+
+<!-- User Info & Navigation -->
+<div id="userInfo" style="text-align:left;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;">
+  <span id="userDisplay" style="font-size:14px;opacity:0.8;"></span>
+  <a href="contact.html" style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞 Hỗ Trợ Khách Hàng</a>
+  <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪 Đăng Xuất</a>
+</div>
+
+<!-- Profile Card -->
+<div class=container style="padding:20px;">
+  <div class=card style="width:100%;max-width:500px;">
+    <!-- Profile Picture Section -->
+    <div style="text-align:center;margin:20px 0;">
+      <img id=profileAvatar class="avatar" src="" alt="Avatar" style="width:150px;height:150px;cursor:pointer;" onclick="editAvatar()">
+      <p style="font-size:12px;opacity:0.7;margin-top:10px;">👆 Nhấp để nhập URL — hoặc tải ảnh lên:</p>
+      <input type=file id=profileAvatarFile accept="image/*" style="display:none;">
+      <button type=button onclick="document.getElementById('profileAvatarFile').click()" style="margin-top:8px;">📤 Tải ảnh lên</button>
+    </div>
+
+    <!-- Profile Info -->
+    <div style="background:rgba(255,255,255,0.08);border-radius:15px;padding:20px;margin:20px 0;">
+      <div style="margin:15px 0;">
+        <label style="font-size:13px;opacity:0.8;display:block;margin-bottom:5px;">👤 Tên Đăng Nhập:</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id=usernameDisplay style="flex:1;padding:10px;background:rgba(255,255,255,0.1);border-radius:10px;"></span>
+          <button onclick="editUsername()" style="padding:10px 15px;margin:0;font-size:12px;">✏️ Sửa</button>
+        </div>
+      </div>
+
+      <div style="margin:15px 0;">
+        <label style="font-size:13px;opacity:0.8;display:block;margin-bottom:5px;">💌 Email:</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id=emailDisplay style="flex:1;padding:10px;background:rgba(255,255,255,0.1);border-radius:10px;"></span>
+          <button onclick="editEmail()" style="padding:10px 15px;margin:0;font-size:12px;">✏️ Sửa</button>
+        </div>
+      </div>
+
+      <div style="margin:15px 0;">
+        <label style="font-size:13px;opacity:0.8;display:block;margin-bottom:5px;">🎯 Sở Thích:</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id=interestDisplay style="flex:1;padding:10px;background:rgba(255,255,255,0.1);border-radius:10px;"></span>
+          <button onclick="editInterest()" style="padding:10px 15px;margin:0;font-size:12px;">✏️ Sửa</button>
+        </div>
+      </div>
+
+      <div style="margin:15px 0;">
+        <label style="font-size:13px;opacity:0.8;display:block;margin-bottom:5px;">🔐 Mật Khẩu:</label>
+        <button onclick="changePassword()" style="width:100%;margin:0;background:linear-gradient(135deg,#ff8c42,#ff6b35);">🔑 Thay Đổi Mật Khẩu</button>
+      </div>
+
+      <div style="margin:15px 0;">
+        <label style="font-size:13px;opacity:0.8;display:block;margin-bottom:5px;">📊 Thống Kê:</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;">
+          <div style="background:rgba(255,182,193,0.3);border-radius:10px;padding:10px;">
+            <div style="font-size:18px;font-weight:bold;color:#ffb6c1;">💖</div>
+            <div id=matchCount style="font-size:12px;opacity:0.8;">0</div>
+            <div style="font-size:11px;opacity:0.6;">Ghép Đôi</div>
+          </div>
+          <div style="background:rgba(200,162,200,0.3);border-radius:10px;padding:10px;">
+            <div style="font-size:18px;font-weight:bold;color:#da70d6;">👫</div>
+            <div id=friendCount style="font-size:12px;opacity:0.8;">0</div>
+            <div style="font-size:11px;opacity:0.6;">Bạn Bè</div>
+          </div>
+          <div style="background:rgba(100,200,255,0.3);border-radius:10px;padding:10px;">
+            <div style="font-size:18px;font-weight:bold;color:#64b5f6;">💬</div>
+            <div id=chatCount style="font-size:12px;opacity:0.8;">0</div>
+            <div style="font-size:11px;opacity:0.6;">Tin Nhắn</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display:flex;gap:10px;margin:20px 0;flex-direction:column;">
+      <button onclick="viewPersonalPage()" style="width:calc(100% - 16px);margin:0;background:linear-gradient(135deg,#667eea,#764ba2);">📄 Xem Trang Cá Nhân Công Khai</button>
+      <button onclick="location='findpartner.html'" style="width:calc(100% - 16px);margin:0;background:linear-gradient(135deg,#FF6B9D,#FF8A80);">💕 Tạo/Sửa Hồ Sơ Tìm Bạn Đời</button>
+      <button onclick="showPostModal()" style="width:calc(100% - 16px);margin:0;background:linear-gradient(135deg,#4FACFE,#72DDF7);">📝 Tạo Bài Viết Công Khai</button>
+      <button onclick="deleteAccount()" style="width:calc(100% - 16px);margin:0;background:linear-gradient(135deg,#f093fb,#f5576c);">❌ Xóa Tài Khoản</button>
+    </div>
+  </div>
+</div>
+
+<!-- Partner Profile Section -->
+<div class=container style="padding:0;">
+  <div style="width:100%;text-align:center;margin:30px 0 10px 0;">
+    <h2 style="color:white;text-shadow:2px 2px 4px rgba(0,0,0,0.3);">💕 Hồ Sơ Tìm Bạn Đời</h2>
+  </div>
+  <div id="partnerProfileInfo" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="card" style="width:90%;text-align:center;">
+      <p>⏳ Đang tải...</p>
+    </div>
+  </div>
+</div>
+
+<!-- Public Posts Section -->
+<div class=container style="padding:0;">
+  <div style="width:100%;text-align:center;margin:30px 0 10px 0;">
+    <h2 style="color:white;text-shadow:2px 2px 4px rgba(0,0,0,0.3);">📰 Các Bài Viết Công Khai</h2>
+  </div>
+  <div id="postsContainer" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="card" style="width:90%;text-align:center;">
+      <p>⏳ Đang tải...</p>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation - Right Side -->
+<div class="nav-right">
+<a href=home.html style="background:rgba(255,182,193,0.4);">🏠<br>Trang Chủ</a>
+<a href=searchpartner.html style="background:linear-gradient(135deg,#FF6B9D,#FF8A80);">💕<br>Tìm<br>Bạn Đời</a>
+<a href=requests.html style="background:linear-gradient(135deg,rgba(255,182,193,0.5),rgba(255,105,180,0.5));">💭<br>Y/C</a>
+<a href=friends.html style="background:linear-gradient(135deg,rgba(200,162,200,0.5),rgba(186,85,211,0.5));">👫<br>Bạn Bè</a>
+<a href=rank.html style="background:linear-gradient(135deg,rgba(255,215,0,0.4),rgba(255,165,0,0.4));">🏆<br>Xếp<br>Hạng</a>
+<a href=chat.html style="background:linear-gradient(135deg,rgba(135,206,250,0.4),rgba(100,200,255,0.4));">💬<br>Nhắn Tin</a>
+<a href=contact.html style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞<br>Hỗ Trợ</a>
+<a href=admin-login.html style="background:rgba(100,100,150,0.35);">⚙️<br>Admin</a>
+<a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪<br>Đăng Xuất</a>
+</div>
+
+<script src=js/core.js></script><script src=js/profile.js></script><script src=js/posts.js></script><script src=js/search.js></script>
+<script>
+loadProfile();
+loadPosts();
+loadPartnerProfile();
+document.getElementById('userDisplay').textContent='👤 '+currentUser().username;
+
+// Initialize theme
+(function() {
+  var savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+})();
+
+(function(){
+  var fileInput = document.getElementById('profileAvatarFile');
+  if (!fileInput) return;
+  fileInput.addEventListener('change', function(){
+    var f = fileInput.files[0];
+    if (!f || !f.type.match(/^image\//)) {
+      alert('Vui lòng chọn file ảnh (JPG, PNG, GIF...).');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      saveAvatarFromDataUrl(e.target.result);
+    };
+    reader.readAsDataURL(f);
+    fileInput.value = '';
+  });
+})();
+
+function logout(){
+ if(confirm('Bạn có chắc chắn muốn đăng xuất?')){
+  localStorage.removeItem('currentUser');
+  location='index.html';
+ }
+}
+</script>

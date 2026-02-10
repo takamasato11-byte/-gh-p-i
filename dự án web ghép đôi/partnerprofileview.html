@@ -1,0 +1,52 @@
+<link rel=stylesheet href=css/style.css>
+
+<!-- Header -->
+<div class=header>💕 Hồ Sơ Bạn Đời 💕</div>
+
+<!-- User Info -->
+<div id="userInfo" style="text-align:center;padding:10px 20px;">
+  <span id="userDisplay" style="font-size:14px;opacity:0.8;"></span>
+</div>
+
+<!-- Profile Content -->
+<div class=container style="padding:20px;flex-direction:column;max-width:700px;">
+  <div id="partnerProfileContent" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="card" style="width:90%;text-align:center;">
+      <p>⏳ Đang tải...</p>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation - Right Side -->
+<div class="nav-right">
+  <a href=home.html style="background:rgba(255,182,193,0.4);">🏠<br>Trang Chủ</a>
+  <a href=searchpartner.html style="background:linear-gradient(135deg,#FF6B9D,#FF8A80);">💕<br>Tìm<br>Bạn Đời</a>
+  <a href=profile.html style="background:linear-gradient(135deg,rgba(100,200,255,0.5),rgba(70,130,180,0.5));">👤<br>Trang<br>Cá Nhân</a>
+  <a href=contact.html style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞<br>Hỗ Trợ</a>
+  <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪<br>Đăng Xuất</a>
+</div>
+
+<script src=js/core.js></script><script src=js/search.js></script>
+<script>
+checkLogin();
+let me = currentUser();
+document.getElementById('userDisplay').textContent = '👤 ' + me.username;
+
+// Initialize theme
+(function() {
+  var savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+})();
+
+loadViewPartnerProfile();
+
+function logout() {
+  if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('viewPartnerProfile');
+    location = 'index.html';
+  }
+}
+</script>

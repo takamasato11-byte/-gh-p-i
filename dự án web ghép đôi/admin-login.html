@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập Admin - Ghép Đôi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+  <div class="admin-login-wrap">
+    <div class="admin-login-card">
+      <h1>🔐 Đăng Nhập Admin</h1>
+      <p class="admin-login-hint">Chỉ dành cho quản trị viên</p>
+      <input id="adminUser" type="text" placeholder="👤 Tên đăng nhập" autocomplete="username">
+      <input id="adminPass" type="password" placeholder="🔑 Mật khẩu" autocomplete="current-password">
+      <button type="button" onclick="adminLogin()">Đăng nhập</button>
+      <a href="index.html" class="admin-back-link">← Về trang đăng nhập</a>
+      <a href="home.html" class="admin-back-link" style="margin-left:12px;">🏠 Trang chủ (ứng dụng)</a>
+    </div>
+  </div>
+  <script src="js/core.js"></script>
+  <script>
+    function adminLogin() {
+      var u = document.getElementById('adminUser').value.trim();
+      var p = document.getElementById('adminPass').value.trim();
+      if (!u || !p) {
+        alert('Vui lòng nhập tên đăng nhập và mật khẩu.');
+        return;
+      }
+      var users = getUsers();
+      var adminList = getAdminUsers();
+      var user = users.find(function(x) { return x.username === u && x.password === p; });
+      if (!user) {
+        alert('Tên đăng nhập hoặc mật khẩu không đúng.');
+        return;
+      }
+      if (adminList.indexOf(u) === -1) {
+        alert('Tài khoản này không có quyền admin.');
+        return;
+      }
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      location.href = 'admin.html';
+    }
+  </script>
+</body>
+</html>

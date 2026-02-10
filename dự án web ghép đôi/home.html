@@ -1,0 +1,198 @@
+
+<link rel=stylesheet href=css/style.css>
+
+<!-- Welcome Modal for New Users -->
+<div id="welcomeModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:10000;align-items:center;justify-content:center;">
+  <div style="background:linear-gradient(135deg, #8EC5FF 0%, #E0C3FC 50%, #FFD1FF 100%);padding:40px;border-radius:30px;max-width:500px;text-align:center;position:relative;animation: fadeInUp 0.6s ease-out;box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+    <button onclick="closeWelcomeModal()" style="position:absolute;top:15px;right:20px;background:none;border:none;font-size:28px;cursor:pointer;color:#333;">✕</button>
+    <div style="font-size:60px;margin-bottom:20px;animation: bounce 2s ease-in-out infinite;">🌸</div>
+    <h2 style="margin:0 0 15px 0;color:#333;font-size:28px;text-shadow:2px 2px 4px rgba(255,255,255,0.5);">✨ Chào Mừng! ✨</h2>
+    <p id="welcomeMessage" style="font-size:16px;line-height:1.8;color:#333;margin-bottom:25px;"></p>
+    <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+      <button onclick="startExploring()" style="background:linear-gradient(135deg,#FF6B9D,#FF8A80);border:none;border-radius:25px;padding:15px 35px;color:white;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px rgba(255,107,157,0.4);">🚀 Khám Phá Ngay</button>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<div class=header>🌸 Tìm Nửa Kia Của Bạn 🌸</div>
+
+<!-- User Info & Logout -->
+<div id="userInfo" style="text-align:left;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;">
+  <span id="userDisplay" style="font-size:14px;opacity:0.8;"></span>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <button onclick="toggleTheme()" id="themeToggleBtn" style="background:rgba(255,255,255,0.2);border:none;border-radius:20px;padding:8px 15px;cursor:pointer;display:flex;align-items:center;gap:5px;">
+      <span id="themeIcon">☀️</span>
+      <span id="themeText">Sáng</span>
+    </button>
+    <a href="requests.html" id="notificationBtn" style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));position:relative;padding:8px 15px;border-radius:20px;">
+      🔔
+      <span id="notificationBadge" style="display:none;position:absolute;top:-5px;right:-5px;background:#ff1493;color:white;border-radius:50%;width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:bold;"></span>
+    </a>
+    <a href="contact.html" style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞 Hỗ Trợ</a>
+    <a href="admin-login.html" style="background:rgba(100,100,150,0.3);">⚙️ Quản trị</a>
+    <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪 Đăng Xuất</a>
+  </div>
+</div>
+
+<!-- Info Banner -->
+<div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border-radius:20px;margin:20px;padding:20px;border:2px solid rgba(255,255,255,0.2)">
+<h3 style="margin-top:0">🎯 Cách Hoạt Động</h3>
+<p style="font-size:14px;line-height:1.6">Kết nối với những người yêu thích anime giống bạn! Duyệt hồ sơ, gửi yêu cầu ghép đôi và trò chuyện với những người bạn thích. Thuật toán ghép đôi thông minh của chúng tôi tìm những người có sở thích tương đồng.</p>
+<div style="text-align:left;font-size:13px;">
+✨ Chia sẻ hình đại diện anime yêu thích của bạn<br>
+💖 Ghép với những người yêu thích những gì bạn yêu thích<br>
+💬 Trò chuyện và hiểu biết lẫn nhau<br>
+🏆 Xây dựng danh tiếng thông qua tương tác
+</div>
+</div>
+
+<!-- Matchmaking Section -->
+<h3 style="text-align:center;margin:30px 20px 15px;">💫 Những Người Được Đề Xuất Cho Bạn</h3>
+<div class=container id=suggestions></div>
+
+<!-- Public Posts Feed -->
+<h3 style="text-align:center;margin:40px 20px 15px;">🌟 Bài Viết Công Khai - Khám Phá Những Người Mới</h3>
+<div style="text-align:center;margin-bottom:15px;">
+  <button onclick="location='profile.html'" style="background:linear-gradient(135deg,#4FACFE,#72DDF7);padding:10px 20px;">✍️ Tạo Bài Viết Của Bạn</button>
+</div>
+<div id="postsContainer" style="width:100%;display:flex;flex-direction:column;align-items:center;"></div>
+
+<!-- Ads Section -->
+<h3 style="text-align:center;margin:40px 20px 15px;">📢 Khuyến Mãi Nổi Bật</h3>
+<div class=container id=ads></div>
+
+<!-- Navigation - Right Side -->
+<div class="nav-right">
+<a href=home.html style="background:rgba(255,182,193,0.4);">🏠<br>Trang Chủ</a>
+<a href=requests.html id="notificationBtn" style="background:linear-gradient(135deg,rgba(255,182,193,0.5),rgba(255,105,180,0.5));position:relative;">💭<br>Y/C<br><span id="notificationBadge" style="display:none;position:absolute;top:-5px;right:-5px;background:#ff1493;color:white;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;"></span></a>
+<a href=profile.html style="background:linear-gradient(135deg,rgba(100,200,255,0.5),rgba(70,130,180,0.5));">👤<br>Trang<br>Cá Nhân</a>
+<a href=searchpartner.html style="background:linear-gradient(135deg,#FF6B9D,#FF8A80);">💕<br>Tìm<br>Bạn Đời</a>
+<a href=friends.html style="background:linear-gradient(135deg,rgba(200,162,200,0.5),rgba(186,85,211,0.5));">👫<br>Bạn Bè</a>
+<a href=rank.html style="background:linear-gradient(135deg,rgba(255,215,0,0.4),rgba(255,165,0,0.4));">🏆<br>Xếp<br>Hạng</a>
+<a href=chat.html style="background:linear-gradient(135deg,rgba(135,206,250,0.4),rgba(100,200,255,0.4));">💬<br>Nhắn Tin</a>
+<a href=articles.html style="background:linear-gradient(135deg,rgba(255,165,0,0.5),rgba(255,200,100,0.5));">📰<br>Bài Viết</a>
+<a href=contact.html style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞<br>Hỗ Trợ</a>
+<a href=admin-login.html style="background:rgba(100,100,150,0.35);">⚙️<br>Admin</a>
+<a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪<br>ĐX</a>
+</div>
+
+<script src=js/core.js></script><script src=js/home.js></script><script src=js/posts.js></script>
+<script>
+loadHome();
+loadPosts();
+// Display current user
+let me=currentUser();
+document.getElementById('userDisplay').textContent='👤 '+me.username;
+
+// Update notification button
+updateNotificationButton();
+setInterval(updateNotificationButton, 2000); // Check for notifications every 2 seconds
+
+// Theme toggle
+function toggleTheme() {
+  const body = document.body;
+  const isDark = body.classList.contains('dark-mode');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeText = document.getElementById('themeText');
+  
+  if (isDark) {
+    body.classList.remove('dark-mode');
+    themeIcon.textContent = '☀️';
+    themeText.textContent = 'Sáng';
+    localStorage.setItem('theme', 'light');
+  } else {
+    body.classList.add('dark-mode');
+    themeIcon.textContent = '🌙';
+    themeText.textContent = 'Tối';
+    localStorage.setItem('theme', 'dark');
+  }
+}
+
+// Initialize theme
+function initTheme() {
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  const body = document.body;
+  const themeIcon = document.getElementById('themeIcon');
+  const themeText = document.getElementById('themeText');
+  
+  if (savedTheme === 'dark') {
+    body.classList.add('dark-mode');
+    themeIcon.textContent = '🌙';
+    themeText.textContent = 'Tối';
+  } else {
+    body.classList.remove('dark-mode');
+    themeIcon.textContent = '☀️';
+    themeText.textContent = 'Sáng';
+  }
+}
+
+// Run theme init
+initTheme();
+
+// Welcome Modal for New Users
+function checkAndShowWelcome() {
+  if (!me || !me.username) return;
+  
+  let hasSeenWelcome = localStorage.getItem('hasSeenWelcome_' + me.username);
+  if (hasSeenWelcome) return;
+  
+  // Check if user has completed partner profile
+  let users = getUsers();
+  let userData = users.find(u => u.username === me.username);
+  let isNewUser = !userData.partnerProfile;
+  
+  // Get custom greetings from localStorage
+  let greetings = {
+    welcome: '🌸 Chào mừng bạn đến với Ghép Đôi! 🎉',
+    newUser: '🎉 Rất vui vì bạn đã tham gia! Để bắt đầu tìm kiếm nửa hoàn hảo của mình, hãy tạo hồ sơ tìm bạn đời nhé!',
+    returning: '🌟 Rất vui được gặp lại bạn! Tiếp tục khám phá và kết nối với những người bạn mới nhé!'
+  };
+  
+  try {
+    let savedGreetings = JSON.parse(localStorage.getItem('greetings'));
+    if (savedGreetings) {
+      greetings = savedGreetings;
+    }
+  } catch(e) {}
+  
+  let welcomeMsg = '';
+  if (isNewUser) {
+    welcomeMsg = `<strong>Chào mừng <span style="color:#FF6B9D;">${me.username}</span> đến với cộng đồng Ghép Đôi!</strong><br><br>
+    ${greetings.newUser}<br><br>
+    <em>Hãy nhấn "Khám Phá Ngay" để bắt đầu!</em>`;
+  } else {
+    welcomeMsg = `<strong>Chào mừng trở lại, <span style="color:#FF6B9D;">${me.username}</span>!</strong><br><br>
+    ${greetings.returning}<br><br>
+    <em>Chúc bạn một ngày tuyệt vời!</em>`;
+  }
+  
+  document.getElementById('welcomeMessage').innerHTML = welcomeMsg;
+  document.getElementById('welcomeModal').style.display = 'flex';
+}
+
+function closeWelcomeModal() {
+  document.getElementById('welcomeModal').style.display = 'none';
+  localStorage.setItem('hasSeenWelcome_' + me.username, 'true');
+}
+
+function startExploring() {
+  closeWelcomeModal();
+  // Redirect to partner profile creation if new user
+  let users = getUsers();
+  let userData = users.find(u => u.username === me.username);
+  if (!userData.partnerProfile) {
+    location = 'findpartner.html';
+  }
+}
+
+// Show welcome modal on page load (with slight delay for smooth effect)
+setTimeout(checkAndShowWelcome, 500);
+
+function logout(){
+ if(confirm('Bạn có chắc chắn muốn đăng xuất?')){
+   localStorage.removeItem('currentUser');
+   location='index.html';
+ }
+}
+</script>

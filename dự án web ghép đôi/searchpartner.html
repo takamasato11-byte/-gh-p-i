@@ -1,0 +1,121 @@
+<link rel=stylesheet href=css/style.css>
+
+<!-- Header -->
+<div class=header>🔍 Tìm Kiếm Bạn Đời 🔍</div>
+
+<!-- User Info -->
+<div id="userInfo" style="text-align:left;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;">
+  <span id="userDisplay" style="font-size:14px;opacity:0.8;"></span>
+  <a href="contact.html" style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞 Hỗ Trợ Khách Hàng</a>
+  <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪 Đăng Xuất</a>
+</div>
+
+<!-- Filters Section -->
+<div style="background:rgba(255,255,255,0.08);border-radius:20px;margin:20px;padding:20px;border:2px solid rgba(255,255,255,0.2)">
+  <h3 style="margin-top:0;text-align:center;">🎯 Bộ Lọc Tìm Kiếm</h3>
+  
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+    <!-- Age Range -->
+    <div>
+      <label style="font-size:13px;opacity:0.8;">🎂 Tuổi Min:</label>
+      <input type="number" id="minAge" placeholder="18" min="18" style="width:calc(100%-16px);padding:10px;">
+    </div>
+    <div>
+      <label style="font-size:13px;opacity:0.8;">🎂 Tuổi Max:</label>
+      <input type="number" id="maxAge" placeholder="50" style="width:calc(100%-16px);padding:10px;">
+    </div>
+
+    <!-- Location -->
+    <div>
+      <label style="font-size:13px;opacity:0.8;">📍 Địa Điểm:</label>
+      <input type="text" id="filterLocation" placeholder="Ví dụ: Hà Nội" style="width:calc(100%-16px);padding:10px;">
+    </div>
+
+    <!-- Height -->
+    <div>
+      <label style="font-size:13px;opacity:0.8;">📏 Chiều Cao:</label>
+      <select id="filterHeight" style="width:calc(100%-16px);padding:10px;">
+        <option value="">-- Tất Cả --</option>
+        <option value="Dưới 150cm">Dưới 150cm</option>
+        <option value="150-160cm">150-160cm</option>
+        <option value="160-170cm">160-170cm</option>
+        <option value="170-180cm">170-180cm</option>
+        <option value="180-190cm">180-190cm</option>
+        <option value="Trên 190cm">Trên 190cm</option>
+      </select>
+    </div>
+
+    <!-- Body Type -->
+    <div>
+      <label style="font-size:13px;opacity:0.8;">💪 Thể Hình:</label>
+      <select id="filterBody" style="width:calc(100%-16px);padding:10px;">
+        <option value="">-- Tất Cả --</option>
+        <option value="Gầy">Gầy</option>
+        <option value="Vừa">Vừa</option>
+        <option value="Khỏe Khoắn">Khỏe Khoắn</option>
+        <option value="Mũm Mĩm">Mũm Mĩm</option>
+        <option value="Cơ Bắp">Cơ Bắp</option>
+      </select>
+    </div>
+
+    <!-- Looking For -->
+    <div>
+      <label style="font-size:13px;opacity:0.8;">💝 Tìm Kiếm:</label>
+      <select id="filterInterested" style="width:calc(100%-16px);padding:10px;">
+        <option value="">-- Tất Cả --</option>
+        <option value="Mối Quan Hệ Nghiêm Túc">Mối Quan Hệ Nghiêm Túc</option>
+        <option value="Tìm Hiểu">Tìm Hiểu</option>
+        <option value="Bạn Bè">Bạn Bè</option>
+        <option value="Chưa Biết">Chưa Biết</option>
+      </select>
+    </div>
+
+    <!-- Hobbies -->
+    <div style="grid-column:1/-1;">
+      <label style="font-size:13px;opacity:0.8;">🎯 Sở Thích (cách nhau bằng dấu phẩy):</label>
+      <input type="text" id="filterHobbies" placeholder="Ví dụ: Anime, Game" style="width:calc(100%-16px);padding:10px;">
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <button onclick="performSearch()" style="background:linear-gradient(135deg,#4FACFE,#72DDF7);padding:12px 40px;">🔍 Tìm Kiếm</button>
+  </div>
+</div>
+
+<!-- Results Section -->
+<h3 style="text-align:center;margin:30px 20px 15px;">💕 Kết Quả Tìm Kiếm</h3>
+<div class=container id=searchResults style="flex-direction:column;width:100%;"></div>
+
+<!-- Navigation - Right Side -->
+<div class="nav-right">
+  <a href=home.html style="background:rgba(255,182,193,0.4);">🏠<br>Trang Chủ</a>
+  <a href=profile.html style="background:linear-gradient(135deg,rgba(100,200,255,0.5),rgba(70,130,180,0.5));">👤<br>Trang<br>Cá Nhân</a>
+  <a href=findpartner.html style="background:linear-gradient(135deg,#667eea,#764ba2);">📝<br>Tạo<br>Hồ Sơ</a>
+  <a href=contact.html style="background:linear-gradient(135deg,rgba(255,200,100,0.5),rgba(255,150,50,0.5));">📞<br>Hỗ Trợ</a>
+  <a href="#" onclick="logout()" style="background:rgba(255,100,100,0.3);">🚪<br>Đăng Xuất</a>
+</div>
+
+<script src=js/core.js></script><script src=js/search.js></script>
+<script>
+checkLogin();
+let me = currentUser();
+document.getElementById('userDisplay').textContent = '👤 ' + me.username;
+
+// Initialize theme
+(function() {
+  var savedTheme = localStorage.getItem('theme') || 'light';
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+})();
+
+// Load initial search results
+performSearch();
+
+function logout() {
+  if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+    localStorage.removeItem('currentUser');
+    location = 'index.html';
+  }
+}
+</script>

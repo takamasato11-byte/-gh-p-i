@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển Admin - Ghép Đôi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body id="adminBody" class="admin-dashboard" data-theme="light">
+  <header class="admin-header">
+    <h1>⚙️ Bảng Điều Khiển Admin</h1>
+    <div class="admin-header-actions">
+      <a href="home.html" class="admin-home-link">🏠 Trang chủ</a>
+      <button type="button" id="themeToggle" class="theme-toggle" onclick="toggleAdminTheme()" title="Chuyển giao diện sáng/tối">
+        <span class="theme-icon sun">☀️</span>
+        <span class="theme-icon moon" style="display:none;">🌙</span>
+      </button>
+      <a href="index.html" class="admin-logout">🚪 Thoát Admin</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Registered users -->
+    <section class="admin-section">
+      <h2>👥 Danh Sách Thành Viên</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="userListTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tên đăng nhập</th>
+              <th>Email</th>
+              <th>Trạng thái</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="userListBody">
+            <!-- filled by admin.js -->
+          </tbody>
+        </table>
+      </div>
+      <p class="admin-stats" id="userListStats"></p>
+    </section>
+
+    <!-- Registered admins -->
+    <section class="admin-section">
+      <h2>👤 Danh Sách Admin Đã Đăng Ký</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="adminListTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tên đăng nhập</th>
+            </tr>
+          </thead>
+          <tbody id="adminListBody">
+            <!-- filled by admin.js -->
+          </tbody>
+        </table>
+      </div>
+      <p class="admin-stats" id="adminListStats"></p>
+    </section>
+
+    <!-- Matchmaking history -->
+    <section class="admin-section">
+      <h2>💕 Lịch Sử Ghép Đôi (Tất Cả Thành Viên)</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="matchHistoryTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Thành viên 1</th>
+              <th>Thành viên 2</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="matchHistoryBody">
+            <!-- filled by admin.js -->
+          </tbody>
+        </table>
+      </div>
+      <p class="admin-stats" id="matchStats"></p>
+    </section>
+
+    <!-- Chat history -->
+    <section class="admin-section">
+      <h2>💬 Lịch Sử Chat (Tất Cả Thành Viên)</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table admin-chat-table" id="chatHistoryTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Người gửi</th>
+              <th>Người nhận</th>
+              <th>Nội dung</th>
+            </tr>
+          </thead>
+          <tbody id="chatHistoryBody">
+            <!-- filled by admin.js -->
+          </tbody>
+        </table>
+      </div>
+      <p class="admin-stats" id="chatStats"></p>
+    </section>
+
+    <!-- Add ad -->
+    <section class="admin-section">
+      <h2>📢 Thêm Quảng Cáo</h2>
+      <div class="admin-card admin-form-card">
+        <input id="title" placeholder="📝 Tên sản phẩm">
+        <input id="desc" placeholder="📄 Mô tả">
+        <input id="img" placeholder="🖼️ URL hình ảnh" style="flex:1;">
+        <input type="file" id="adImageFile" accept="image/*" style="display:none;" onchange="handleAdImageUpload(this)">
+        <button type="button" onclick="document.getElementById('adImageFile').click()" style="white-space:nowrap;">📤 Tải ảnh</button>
+        <button type="button" onclick="addAd()">✅ Thêm quảng cáo</button>
+      </div>
+    </section>
+
+    <!-- Edit Welcome Messages -->
+    <section class="admin-section">
+      <h2>💬 Chỉnh Sửa Lời Chào</h2>
+      <div class="admin-card admin-form-card">
+        <h3 style="margin-top:0;font-size:16px;">📝 Lời Chào Chào Mừng</h3>
+        <textarea id="welcomeGreeting" placeholder="Nhập lời chào chào mừng..." style="width:calc(100%-16px);padding:12px;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:inherit;font-size:14px;font-family:inherit;height:100px;resize:none;"></textarea>
+        
+        <h3 style="margin-top:20px;font-size:16px;">🎉 Lời Chào New User</h3>
+        <textarea id="newUserGreeting" placeholder="Nhập lời chào cho thành viên mới..." style="width:calc(100%-16px);padding:12px;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:inherit;font-size:14px;font-family:inherit;height:100px;resize:none;"></textarea>
+        
+        <h3 style="margin-top:20px;font-size:16px;">👋 Lời Chào Returning User</h3>
+        <textarea id="returningUserGreeting" placeholder="Nhập lời chào cho thành viên quay lại..." style="width:calc(100%-16px);padding:12px;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:inherit;font-size:14px;font-family:inherit;height:100px;resize:none;"></textarea>
+        
+        <div style="display:flex;gap:10px;margin-top:20px;">
+          <button type="button" onclick="saveGreetings()" style="flex:1;background:linear-gradient(135deg,#4FACFE,#72DDF7);">💾 Lưu Lời Chào</button>
+          <button type="button" onclick="previewGreetings()" style="flex:1;background:linear-gradient(135deg,rgba(255,165,0,0.5),rgba(255,200,100,0.5));">👁️ Xem Trước</button>
+        </div>
+        <p id="greetingStatus" style="margin-top:10px;font-size:13px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

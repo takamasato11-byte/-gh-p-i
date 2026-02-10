@@ -1,0 +1,96 @@
+
+<link rel=stylesheet href=css/style.css>
+<div class=container><div class=card>
+<h2>💚 Chào Mừng! 💚</h2>
+<input id=user placeholder="👤 Tên đăng nhập">
+<input id=pass placeholder="🔐 Mật khẩu" type=password>
+<button onclick=login()>😊 Đăng Nhập</button>
+
+<!-- Google Sign-In Option -->
+<div style="margin:15px 0;text-align:center;">
+  <p style="font-size:12px;opacity:0.8;">Hoặc</p>
+  <button onclick="loginWithEmail()" style="background:linear-gradient(135deg,rgba(66,133,244,0.8),rgba(26,115,232,0.8));width:calc(100% - 16px);margin:10px 8px;">
+    📧 Đăng Nhập với Email
+  </button>
+</div>
+
+<hr style="border:none;border-top:1px solid rgba(255,255,255,0.3);margin:15px 0">
+<p style="margin:10px 0;font-size:14px">Chưa có tài khoản?</p>
+<a href=register.html style="background:rgba(100,200,255,0.3);">📝 Tạo Tài Khoản</a>
+
+<!-- Password Recovery -->
+<p style="margin:15px 0;font-size:12px;opacity:0.7;">
+  <a href="#" onclick="showRecovery()" style="background:none;padding:0;color:#ffb6c1;text-decoration:underline;">Quên mật khẩu?</a>
+</p>
+<p style="margin-top:20px;font-size:12px;opacity:0.6;">
+  <a href=admin-login.html style="background:none;padding:0;color:rgba(255,255,255,0.8);text-decoration:underline;">⚙️ Trang quản trị</a>
+</p>
+</div></div>
+
+<!-- Recovery Modal -->
+<div id="recoveryModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1000;padding:20px;">
+  <div class=card style="margin:auto;margin-top:100px;width:90%;max-width:400px;">
+    <h3>🔐 Khôi Phục Mật Khẩu</h3>
+    <p style="font-size:13px;opacity:0.8;">Nhập tên đăng nhập để nhận mật khẩu của bạn</p>
+    <input id=recoveryUser placeholder="👤 Tên đăng nhập">
+    <div style="display:flex;gap:8px;margin:15px 0;">
+      <button onclick="recoverPassword()" style="flex:1;margin:0;">✅ Khôi Phục</button>
+      <button onclick="closeRecovery()" style="flex:1;margin:0;background:#ff6b9d;">❌ Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script src=js/core.js></script><script src=js/auth.js></script>
+<script>
+// Show/hide recovery modal
+function showRecovery() {
+  document.getElementById('recoveryModal').style.display = 'block';
+}
+
+function closeRecovery() {
+  document.getElementById('recoveryModal').style.display = 'none';
+}
+
+function recoverPassword() {
+  let username = document.getElementById('recoveryUser').value.trim();
+  if (!username) {
+    alert("⚠️ Vui lòng nhập tên đăng nhập!");
+    return;
+  }
+  
+  let users = getUsers();
+  let user = users.find(u => u.username === username);
+  
+  if (!user) {
+    alert("❌ Tên đăng nhập không tồn tại!");
+    return;
+  }
+  
+  alert(`✅ Email được gửi!\n\n💡 Mật khẩu của bạn: ${user.password}\n\n(Bạn nên thay đổi mật khẩu trong cài đặt)`);
+  closeRecovery();
+}
+
+function loginWithEmail() {
+  let email = prompt("📧 Nhập email của bạn:");
+  if (!email) return;
+  
+  let users = getUsers();
+  let user = users.find(u => u.username && u.username.toLowerCase().includes(email.toLowerCase()));
+  
+  if (user) {
+    localStorage.setItem("currentUser", JSON.stringify(user));
+    alert("✅ Đăng nhập thành công!");
+    location = "home.html";
+  } else {
+    alert("❌ Email không tìm thấy trong hệ thống. Vui lòng tạo tài khoản mới.");
+  }
+}
+
+// Click outside to close modal
+document.addEventListener('click', function(event) {
+  let modal = document.getElementById('recoveryModal');
+  if (event.target === modal) {
+    closeRecovery();
+  }
+});
+</script>
